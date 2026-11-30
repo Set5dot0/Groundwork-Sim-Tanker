@@ -1,0 +1,35 @@
+READY-SET-GAS SEMI TANKER 0.2.0
+Groundwork Simulator fuel tanker by SetAName
+
+Compatibility
+Windows Steam Groundwork Simulator 0.1.4.7 stock or the matching Menu Map
+Selector v0.3.2 executable. Use it in single-player. The setup checks the exact
+game executable, and can upgrade a verified Ready-Set-Gas 0.1.0 installation
+using its existing game backup.
+
+Install
+1. Extract the ZIP and close Groundwork Simulator.
+2. Run Install_Ready-Set-Gas.cmd and select game.exe in your Steam game folder.
+   In Steam, Browse local files opens that folder.
+3. Launch through Steam as usual. At the Machine Dealer, choose Fuel Trailer.
+   The description shows Ready-Set-Gas Semi and its 25,000 L capacity.
+
+Hook up and refuel
+Back the fifth wheel of a TT-64 semi, TT-44C, or TT-66 to the tanker's kingpin.
+Press G, or the trailer hitch control on your controller, to attach or detach.
+The stock cab prompt may say “Hitch the low loader” when the tanker is lined up.
+Park the tanker next to the yard fuel pump to fill it. Use the usual refuel
+interaction near your equipment in the field. The game uses its diesel fuel.
+
+An existing Fuel Trailer in a campaign uses the new full-size model when
+loaded. Its saved fuel carries over. Leave room for the longer trailer if the
+old one was parked in a tight spot.
+
+Remove
+Close the game and run Remove_Ready-Set-Gas.cmd from this ZIP. Select the same
+game.exe. It restores the original executable if this mod is still installed.
+
+Verification
+Native tests exercised fifth-wheel attach and release, asset reads, fuel
+transfer, the exact 25,000 L fill, and saved fuel. A full Steam session is
+needed to check rendered clearances and handling on the map.

@@ -1,0 +1,64 @@
+{
+  "edits": [
+    {
+      "rva": "0x4b47201",
+      "before": "01",
+      "after": "02",
+      "description": "Include fuel tankers in the tractor hitch HUD candidate scan"
+    },
+    {
+      "rva": "0x737b595",
+      "before": "01",
+      "after": "02",
+      "description": "Use tractor controls for a coupled fuel tanker in the vehicle update"
+    },
+    {
+      "rva": "0x7886075",
+      "before": "02",
+      "after": "03",
+      "description": "Allow the fifth-wheel tractor to release its coupled fuel tanker"
+    },
+    {
+      "rva": "0x78861b8",
+      "before": "01",
+      "after": "02",
+      "description": "Exclude the fifth-wheel fuel tanker from pickup hitch candidates"
+    },
+    {
+      "rva": "0x7886288",
+      "before": "01",
+      "after": "02",
+      "description": "Include the fuel tanker in the native G action tractor candidate scan"
+    },
+    {
+      "rva": "0x7886cc8",
+      "before": "01",
+      "after": "02",
+      "description": "Check the fuel tanker with tractor eligibility in the hitchable helper"
+    },
+    {
+      "rva": "0x78877c5",
+      "before": "01",
+      "after": "02",
+      "description": "Preserve the fuel tanker's fifth-wheel attachment when restoring a save"
+    },
+    {
+      "rva": "0x7888a70",
+      "before": "01",
+      "after": "02",
+      "description": "Keep a fuel tanker attached to its tractor during movement updates"
+    },
+    {
+      "rva": "0x788c170",
+      "before": "01",
+      "after": "02",
+      "description": "Use the native fifth-wheel socket for the fuel tanker"
+    },
+    {
+      "rva": "0x788fc69",
+      "before": "01",
+      "after": "02",
+      "description": "Find the fifth-wheel tractor for the fuel tanker's height and alignment updates"
+    }
+  ]
+}
