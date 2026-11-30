@@ -73,7 +73,7 @@ static unsigned char *map_image(const char *path) {
     uint32_t section_table = pe + 24 + optional_size;
     check(section_table + 40 * sections <= 0x400, "PE section table");
     size_t image_size = word_at(file + pe + 24 + 56);
-    check(image_size > 0x0c88e000 && image_size < 0x20000000, "fixture image size");
+    check(image_size > 0xc8ac000 && image_size < 0x20000000, "fixture image size");
     unsigned char *image = mmap(NULL, image_size, PROT_READ | PROT_WRITE | PROT_EXEC,
                                 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
     check(image != MAP_FAILED, "allocate fixture image");
@@ -116,12 +116,12 @@ static void stop_at(unsigned char *image, uint32_t rva, const void *before, size
 
 static void check_capacity_sites(unsigned char *image, float expected) {
     const uint32_t displacements[] = {
-        0x4b430e5, 0x4d4550d, 0x4d4560d, 0x4d45ea8, 0x7501d43,
-        0x7501d86, 0x7502927, 0x75040dc, 0x76d344d, 0x76d349e,
+        0x4b431f5, 0x4d45cad, 0x4d45dad, 0x4d46648, 0x7508093,
+        0x75080d6, 0x7508c77, 0x750a42c, 0x76dd88d, 0x76dd8de,
     };
-    const uint32_t unrelated_displacement = 0x7576dc5;
-    const uint32_t trailer_configuration[] = {0x9f61830, 0xa1a1114, 0xb1dcc84, 0xb336a90};
-    uint32_t shared_rva = 0x9e0a6a0;
+    const uint32_t unrelated_displacement = 0x757ea95;
+    const uint32_t trailer_configuration[] = {0x9f78aa8, 0xa1b7fac, 0xb1f36d4, 0xb352cf8};
+    uint32_t shared_rva = 0x9e21750;
     uint32_t observed = 0;
     check(float_at(image + shared_rva) == 4000.0f, "shared stock 4000 literal is preserved");
     check(unrelated_displacement + 4 + (int32_t)word_at(image + unrelated_displacement) == shared_rva,
@@ -153,8 +153,8 @@ static void check_pump_search(unsigned char *image, float capacity) {
 
     /* Native helper's only dynamic dependency is its imported hypotf. */
     __typeof__(&native_hypot) hypot_callback = native_hypot;
-    memcpy(image + 0x97e24a0, &hypot_callback, sizeof hypot_callback);
-    pump_search_fn find_pump_target = (pump_search_fn)(image + 0x4d45360);
+    memcpy(image + 0x97f94a0, &hypot_callback, sizeof hypot_callback);
+    pump_search_fn find_pump_target = (pump_search_fn)(image + 0x4d45b00);
 
     store_float(trailers + FUEL_OFFSET, 0.0f);
     find_pump_target(output, world, pumps, 1);
@@ -183,8 +183,8 @@ static void check_paid_pump_quote(unsigned char *image, float capacity) {
     world[0x100c] = 1;
     trailer[KIND_OFFSET] = FUEL_TRAILER;
     __typeof__(&native_ceil) ceil_callback = native_ceil;
-    memcpy(image + 0x97e2408, &ceil_callback, sizeof ceil_callback);
-    pump_quote_fn quote_pump = (pump_quote_fn)(image + 0x4d44c60);
+    memcpy(image + 0x97f9408, &ceil_callback, sizeof ceil_callback);
+    pump_quote_fn quote_pump = (pump_quote_fn)(image + 0x4d45400);
 
     quote_pump(quote, world, pumps, 1, ledger);
     check(quote[0x29] == 0 && float_at(quote + 0x18) == capacity &&
@@ -200,7 +200,7 @@ static void check_paid_pump_quote(unsigned char *image, float capacity) {
     if (capacity == 25000.0f) {
         check(quote[0x29] == 0 && float_at(quote + 0x20) == 0.25f,
               "normal pump can quote the final fraction of a litre");
-        native_paid_fill(image + 0x7501d82, trailer, float_at(quote + 0x20));
+        native_paid_fill(image + 0x75080d2, trailer, float_at(quote + 0x20));
         check(float_at(trailer + FUEL_OFFSET) == capacity,
               "normal pump's quoted final transfer reaches exactly 25,000 L");
     } else {
@@ -219,7 +219,7 @@ static void check_paid_pump_quote(unsigned char *image, float capacity) {
 static void check_saved_litres(unsigned char *image, float capacity) {
     /* The trailer state's fuel_litres field dispatches to this native
        MessagePack number visitor after consuming its float32 marker. */
-    saved_float_fn read_saved_float = (saved_float_fn)(image + 0x80161b0);
+    saved_float_fn read_saved_float = (saved_float_fn)(image + 0x802b070);
     const float fixtures[] = {0.0f, 3199.75f, 4000.0f, capacity};
     for (size_t i = 0; i < ARRAY_SIZE(fixtures); ++i) {
         uint32_t native_bits = word_at(&fixtures[i]);
@@ -236,10 +236,10 @@ static void check_saved_litres(unsigned char *image, float capacity) {
         check(word_at(reader + 0x18) == 0, "native saved fuel reader consumes the field");
     }
     unsigned char trailer[TRAILER_SIZE] = {0};
-    void *sanitize = image + 0x7887213;
-    const void *mask = image + 0x9806d40;
-    const void *finite = image + 0x99c6620;
-    stop_at(image, 0x7887263, "\x83\xf8\x03", 3, "\xc3", 1);
+    void *sanitize = image + 0x7899033;
+    const void *mask = image + 0x981dd40;
+    const void *finite = image + 0x99dd620;
+    stop_at(image, 0x7899083, "\x83\xf8\x03", 3, "\xc3", 1);
     trailer[KIND_OFFSET] = FUEL_TRAILER;
     store_float(trailer + FUEL_OFFSET, 3199.75f);
     native_save_clamp(sanitize, trailer, mask, finite);
@@ -263,15 +263,15 @@ static void check_native_operations(unsigned char *image, float capacity) {
     other_tanker[KIND_OFFSET] = FUEL_TRAILER;
     generator[KIND_OFFSET] = GENERATOR_TRAILER;
 
-    stop_at(image, 0x75028be, "\x80\xfb\x01", 3, "\xc3", 1);
-    stop_at(image, 0x7502f91, "\x80\xfb\x01", 3, "\xc3", 1);
-    stop_at(image, 0x7504071, "\x80\xfb\x01", 3, "\xc3", 1);
-    stop_at(image, 0x750321d, "\x48", 1, "\xc3", 1);
-    stop_at(image, 0x4b43870, "\x0f\x2e\x05\xe1\x3d\x2b\x05", 7,
+    stop_at(image, 0x7508c0e, "\x80\xfb\x01", 3, "\xc3", 1);
+    stop_at(image, 0x75092e1, "\x80\xfb\x01", 3, "\xc3", 1);
+    stop_at(image, 0x750a3c1, "\x80\xfb\x01", 3, "\xc3", 1);
+    stop_at(image, 0x750956d, "\x48", 1, "\xc3", 1);
+    stop_at(image, 0x4b43980, "\x0f\x2e\x05\x41\xb6\x2c\x05", 7,
             "\xc3", 1);
-    void *paid_entry = image + 0x7501d82;
-    void *transfer_entry = image + 0x7501d3f;
-    void *hud_entry = image + 0x4b430e1;
+    void *paid_entry = image + 0x75080d2;
+    void *transfer_entry = image + 0x750808f;
+    void *hud_entry = image + 0x4b431f1;
 
     store_float(tanker + FUEL_OFFSET, 4000.0f);
     float fraction = native_hud_fraction(hud_entry, tanker);
@@ -282,7 +282,7 @@ static void check_native_operations(unsigned char *image, float capacity) {
     native_paid_fill(paid_entry, tanker, 1.0f);
     check(float_at(tanker + FUEL_OFFSET) == capacity, "paid fill cannot overfill");
 
-    native_paid_fill(image + 0x7502874, generator, 200.0f);
+    native_paid_fill(image + 0x7508bc4, generator, 200.0f);
     check(float_at(generator + FUEL_OFFSET) == 120.0f, "generator still has 120 L capacity");
 
     native_transfer(transfer_entry, other_tanker, tanker, 1000.0f);
@@ -307,16 +307,16 @@ static void check_native_operations(unsigned char *image, float capacity) {
           float_at(other_tanker + FUEL_OFFSET) == 0.0f, "native transfer cannot exceed source fuel");
 
     unsigned char machine[0x620] = {0};
-    uint32_t machine_capacity_table = 0xb3339b0;
+    uint32_t machine_capacity_table = 0xb350008;
     float machine_capacity = float_at(image + machine_capacity_table);
     check(machine_capacity > 0 && machine_capacity < capacity, "known machine capacity table");
     store_float(tanker + FUEL_OFFSET, capacity);
     store_float(machine + 0x590, 0.5f);
-    native_machine_transfer(image + 0x7501c75, machine, tanker, machine_capacity);
+    native_machine_transfer(image + 0x7507fc5, machine, tanker, machine_capacity);
     check(float_at(machine + 0x590) == 1.0f &&
           float_at(tanker + FUEL_OFFSET) == capacity - machine_capacity / 2.0f,
           "a machine refuels from the trailer at its own capacity");
-    native_machine_transfer(image + 0x7501c75, machine, tanker, machine_capacity);
+    native_machine_transfer(image + 0x7507fc5, machine, tanker, machine_capacity);
     check(float_at(machine + 0x590) == 1.0f &&
           float_at(tanker + FUEL_OFFSET) == capacity - machine_capacity / 2.0f,
           "a full machine consumes no trailer fuel");

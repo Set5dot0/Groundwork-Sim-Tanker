@@ -62,7 +62,7 @@ static void check_colliders(const unsigned char *image, float angle, size_t axis
     static const float center[2][3] = {{0.0f, 2.66f, -0.1f}, {0.0f, 1.4f, -0.1f}};
     static const float half_size[2][3] = {{1.2f, 0.94f, 4.55f}, {1.22f, 0.18f, 5.5f}};
     struct RustVec output;
-    ((trailer_collision_shapes) (image + 0x788ca80))(&output, state);
+    ((trailer_collision_shapes) (image + 0x789e8a0))(&output, state);
     verify(output.length == 2, "native tank and frame collision boxes");
     for (size_t part = 0; part < output.length; ++part) {
         const unsigned char *box = output.parts + part * 60;
@@ -86,9 +86,9 @@ static void check_colliders(const unsigned char *image, float angle, size_t axis
 
 static void check_six_wheel_config(const unsigned char *image) {
     static const float expected_z[3] = {-2.45f, -3.68f, -4.91f};
-    const unsigned char *simulation = image + 0xb1dcc5c;
-    const unsigned char *presentation = image + 0x9f61808;
-    verify(close_to(float_at(image + 0xa19a0e4), 1.0f), "native fuel model scale is 1:1");
+    const unsigned char *simulation = image + 0xb1f36ac;
+    const unsigned char *presentation = image + 0x9f78a80;
+    verify(close_to(float_at(image + 0xa1b0c7c), 1.0f), "native fuel model scale is 1:1");
     verify(memcmp(simulation, presentation, 0x94) == 0, "simulation and presentation geometry agree");
     verify(close_to(float_at(simulation + 0x30), 0.0f) &&
            close_to(float_at(simulation + 0x34), 1.20f) &&
@@ -104,11 +104,11 @@ static void check_six_wheel_config(const unsigned char *image) {
     // The fuel trailer's four-way native wheel switch points to the proven
     // platform six-wheel renderer. Other trailer types retain their entries.
     int32_t targets[4];
-    memcpy(targets, image + 0xa1b12d8, sizeof targets);
-    verify(targets[0] + 0xa1b12d8 == 0x3dbea19 &&
-           targets[1] + 0xa1b12d8 == 0x3dbeed7 &&
-           targets[2] + 0xa1b12d8 == 0x3dbeed7 &&
-           targets[3] + 0xa1b12d8 == 0x3dbee74, "native six-wheel dispatch is scoped to fuel trailer");
+    memcpy(targets, image + 0xa1c89ac, sizeof targets);
+    verify(targets[0] + 0xa1c89ac == 0x3f66d39 &&
+           targets[1] + 0xa1c89ac == 0x3f671f7 &&
+           targets[2] + 0xa1c89ac == 0x3f671f7 &&
+           targets[3] + 0xa1c89ac == 0x3f67194, "native six-wheel dispatch is scoped to fuel trailer");
 }
 
 static void check_neutral_wheel_pose(const unsigned char *image) {
@@ -118,7 +118,7 @@ static void check_neutral_wheel_pose(const unsigned char *image) {
     unsigned char state[0x238] = {0};
     state[0x230] = 2;
     const void *parameters[] = {state, transform, transform, &terrain, NULL, quaternion};
-    trailer_wheel_point pose = (trailer_wheel_point) (image + 0x44624f0);
+    trailer_wheel_point pose = (trailer_wheel_point) (image + 0x44625c0);
     for (size_t wheel = 0; wheel < 6; ++wheel) {
         float correction[3];
         pose(correction, parameters, wheel);
@@ -128,17 +128,17 @@ static void check_neutral_wheel_pose(const unsigned char *image) {
 }
 
 int main(int argc, char **argv) {
-    verify(argc == 2, "provide a supported patched Groundwork 0.1.4.7 executable");
+    verify(argc == 2, "provide a supported patched Groundwork 0.1.4.8 executable");
     int descriptor = open(argv[1], O_RDONLY);
     verify(descriptor >= 0, "open game fixture");
-    const size_t image_size = 0xc88e000;
+    const size_t image_size = 0xc8ac000;
     unsigned char *image = mmap((void *) 0x140000000ull, image_size,
         PROT_READ | PROT_WRITE | PROT_EXEC, MAP_ANONYMOUS | MAP_PRIVATE | MAP_FIXED_NOREPLACE, -1, 0);
     verify(image != MAP_FAILED, "map privately at native preferred base");
-    verify(pread(descriptor, image + 0x1000, 0x97e03bb, 0x400) == 0x97e03bb, "read native text");
-    verify(pread(descriptor, image + 0x97e2000, 0x30abeda, 0x97e0800) == 0x30abeda, "read native data");
+    verify(pread(descriptor, image + 0x1000, 0x97f7d5b, 0x400) == 0x97f7d5b, "read native text");
+    verify(pread(descriptor, image + 0x97f9000, 0x30b288a, 0x97f8200) == 0x30b288a, "read native data");
     close(descriptor);
-    private_jump(image + 0x8ec6d90, allocate_parts);
+    private_jump(image + 0x8ede6b0, allocate_parts);
     check_six_wheel_config(image);
     check_neutral_wheel_pose(image);
     check_colliders(image, 0.0f, 1);

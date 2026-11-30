@@ -18,9 +18,9 @@ def strip_models(payload, parts, models):
 
 
 
-ORIGINAL_SHA256 = "2651a16bac519ed5c8d9838aec82a4d8dc225f092bdadbe17349aa9702e9975d"
-SELECTOR_SHA256 = "a38bdcc1677db822acac7c1df755462deae5b0e696f056eb261fd738465b6a2b"
-RELEASE = "0.1.4.7"
+ORIGINAL_SHA256 = "c16d7b048c2492c731de1aa2f9dfa5c05ec05dbfb58a4da1aab1987f1b050d7c"
+SELECTOR_SHA256 = "ed4c446a5f5f693cf8eee1de0b8922fa73d0b1a2a235ea565a9927bbffc7f9d7"
+RELEASE = "0.1.4.8"
 
 
 def sha256(data):

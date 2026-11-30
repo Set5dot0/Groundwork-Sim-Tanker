@@ -51,13 +51,13 @@ static unsigned char *map_native_fixture(const char *path) {
     int fd = open(path, O_RDONLY);
     require(fd >= 0, "open verified Groundwork fixture");
     /* Keep the native data tables' absolute pointers valid. */
-    unsigned char *image = mmap((void *)0x140000000ull, 0xc8d6000,
+    unsigned char *image = mmap((void *)0x140000000ull, 0xc8f4000,
                                 PROT_READ | PROT_WRITE | PROT_EXEC,
                                 MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
     require(image != MAP_FAILED, "map at the native PE image address");
-    require(pread(fd, image + 0x1000, 0x97e03bb, 0x400) == 0x97e03bb, "read native code");
-    require(pread(fd, image + 0x97e2000, 0x30abeda, 0x97e0800) == 0x30abeda, "read native tables");
-    require(pread(fd, image + 0xc88e000, 0x44e00, 0xc88c800) == 0x44e00, "read native data");
+    require(pread(fd, image + 0x1000, 0x97f7d5b, 0x400) == 0x97f7d5b, "read native code");
+    require(pread(fd, image + 0x97f9000, 0x30b288a, 0x97f8200) == 0x30b288a, "read native tables");
+    require(pread(fd, image + 0xc8ac000, 0x45000, 0xc8aac00) == 0x45000, "read native data");
     close(fd);
     return image;
 }
@@ -94,14 +94,14 @@ static int __attribute__((ms_abi)) wrap_free(void *heap, unsigned flags, void *p
 
 static void bind_fixture_imports(unsigned char *image) {
     const struct { uint32_t rva; const void *function; } imports[] = {
-        {0x97e2418, wrap_sin}, {0x97e2568, wrap_cos}, {0x97e24a8, wrap_atan2},
-        {0x97e24a0, wrap_hypot}, {0x97e2548, wrap_sqrt}, {0x97e24c0, wrap_fma},
-        {0x97e2310, wrap_compare}, {0x97e2300, wrap_copy}, {0x97e2320, wrap_move},
-        {0x97e2c00, wrap_heap}, {0x97e2be8, wrap_allocate}, {0x97e2bf8, wrap_free},
+        {0x97f9418, wrap_sin}, {0x97f9568, wrap_cos}, {0x97f94a8, wrap_atan2},
+        {0x97f94a0, wrap_hypot}, {0x97f9548, wrap_sqrt}, {0x97f94e8, wrap_fma},
+        {0x97f9310, wrap_compare}, {0x97f9300, wrap_copy}, {0x97f9320, wrap_move},
+        {0x97f9c00, wrap_heap}, {0x97f9be8, wrap_allocate}, {0x97f9bf8, wrap_free},
     };
     for (size_t i = 0; i < sizeof imports / sizeof imports[0]; ++i)
         memcpy(image + imports[i].rva, &imports[i].function, sizeof imports[i].function);
-    const uint32_t drive_stop = 0x7888b89;
+    const uint32_t drive_stop = 0x789a9a9;
     require(!memcmp(image + drive_stop, "\xf3\x0f\x10\x0d", 4), "native movement gate endpoint");
     image[drive_stop] = 0xc3;
 }
@@ -120,9 +120,9 @@ static void setup_trailer(const unsigned char *image, unsigned char *trailer,
     set_float(trailer + 0x1b8, 1.0f);
     set_float(trailer + 0x21c, kind == FUEL ? 25000.0f : 0.0f);
     _Alignas(16) float socket[8] = {0};
-    SocketFn find_socket = (SocketFn)(image + 0x788c120);
+    SocketFn find_socket = (SocketFn)(image + 0x789df40);
     find_socket(socket, machine, kind);
-    const float *config = (const float *)(uintptr_t)load_u64(image + 0xb336e10 + 8 * kind);
+    const float *config = (const float *)(uintptr_t)load_u64(image + 0xb353078 + 8 * kind);
     for (size_t axis = 0; axis < 3; ++axis) {
         const float position = socket[axis] - config[0x30 / 4 + axis];
         set_float(trailer + 0x1bc + 4 * axis, position);
@@ -138,9 +138,9 @@ static void check_single(const unsigned char *image, enum MachineKind machine_ki
     setup_machine(machine, machine_kind);
     setup_trailer(image, trailer, machine, trailer_kind);
     struct TrailerList list = {1, trailer, 1};
-    HintFn hint = (HintFn)(image + 0x7886c50);
-    HitchFn hitch = (HitchFn)(image + 0x7885f80);
-    RestoreFn restore = (RestoreFn)(image + 0x7887020);
+    HintFn hint = (HintFn)(image + 0x7898a70);
+    HitchFn hitch = (HitchFn)(image + 0x7897da0);
+    RestoreFn restore = (RestoreFn)(image + 0x7898e40);
 
     require((hint(&list, machine, trailer_kind) != 0) == eligible, "native hitch selection");
     hitch(&list, 0, machine, 1);
@@ -154,7 +154,7 @@ static void check_single(const unsigned char *image, enum MachineKind machine_ki
     if (trailer_kind == FUEL)
         require(load_float(trailer + 0x21c) == (stock ? 4000.0f : 25000.0f),
                 "restore preserves the correct installed fuel capacity");
-    float controls = native_hitch_drive_gate(image + 0x7888a32, trailer, machine);
+    float controls = native_hitch_drive_gate(image + 0x789a852, trailer, machine);
     require(load_u64(trailer) == 1 && controls > 0.0f, "trailer accepts drive controls from its owner");
     hitch(&list, 0, machine, 1);
     require(load_u64(trailer) == 0 && trailer[HITCH_MODE] == 0, "second G action releases the hitch");
@@ -167,7 +167,7 @@ static void check_mixed(const unsigned char *image, enum MachineKind kind, int s
     setup_trailer(image, trailers, machine, GENERATOR);
     setup_trailer(image, trailers + TRAILER_SIZE, machine, FUEL);
     struct TrailerList list = {2, trailers, 2};
-    HitchFn hitch = (HitchFn)(image + 0x7885f80);
+    HitchFn hitch = (HitchFn)(image + 0x7897da0);
     hitch(&list, 0, machine, 1);
     require((load_u64(trailers) == 1) == (kind == PICKUP),
             "generator remains attached only to a pickup");

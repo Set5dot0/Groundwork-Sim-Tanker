@@ -1,11 +1,12 @@
-READY-SET-GAS SEMI TANKER 0.2.0
+READY-SET-GAS SEMI TANKER 0.2.1
 Groundwork Simulator fuel tanker by SetAName
 
 Compatibility
-Windows Steam Groundwork Simulator 0.1.4.7 stock or the matching Menu Map
-Selector v0.3.2 executable. Use it in single-player. The setup checks the exact
-game executable, and can upgrade a verified Ready-Set-Gas 0.1.0 installation
-using its existing game backup.
+Windows Steam Groundwork Simulator 0.1.4.8 stock or the matching Menu Map
+Selector v0.3.3 executable. Use it in single-player. The setup checks the exact
+game executable. If the standalone 0.1.4.7 edition was still installed when
+Steam updated the game, run that edition’s Remove_Ready-Set-Gas.cmd to clear
+its install record and then use this edition’s installer.
 
 Install
 1. Extract the ZIP and close Groundwork Simulator.

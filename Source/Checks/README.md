@@ -8,7 +8,7 @@ gcc -O2 -Wall -Wextra -Werror native_fuel_checks.c native_fuel_checks.S -lm -o n
 ./native_fuel_checks /path/to/original/game.exe --stock
 ```
 
-Use the supported Groundwork Simulator 0.1.4.7 fixtures. These checks map
+Use the supported Groundwork Simulator 0.1.4.8 fixtures. These checks map
 the PE image privately and perform native fuel operations against isolated
 state. The input file is opened read-only. The test runner can exercise both
 stock and Menu Map Selector variants.

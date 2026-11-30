@@ -1,4 +1,4 @@
-"""Build reversible Ready-Set-Gas semi-tanker patches from verified local Groundwork 0.1.4.7 executables."""
+"""Build reversible Ready-Set-Gas semi-tanker patches from verified local Groundwork 0.1.4.8 executables."""
 
 import argparse
 import json
@@ -12,43 +12,44 @@ from pe_tools import ORIGINAL_SHA256, SELECTOR_SHA256, PE, align, assert_no_relo
 
 SOURCE = Path(__file__).resolve().parent
 ASSET_PATH = "models/fuel-trailer.glb"
-READER_HOOK = 5461975792
+READER_HOOK = 5461992064
 READER_PROLOGUE = bytes.fromhex("5657534883ec20")
 READER_SYMBOLS = {
     "train_reader_return": READER_HOOK + len(READER_PROLOGUE),
-    "train_reader_alloc": 5518421392,
+    "train_reader_alloc": 5518517936,
     "train_reader_native_read": 5372428080,
-    "train_reader_native_vectored": 5421170848,
+    "train_reader_native_vectored": 5421173792,
     "train_reader_native_read_to_end": 5372370960,
-    "train_reader_native_last": 5463996320,
-    "train_reader_native_oom": 5523785301,
+    "train_reader_native_last": 5464012608,
+    "train_reader_native_oom": 5523881877,
 }
-PUMP_QUOTE_HOOK = 0x144D44D3A
-PUMP_QUOTE_ORIGINAL = bytes.fromhex("f30f10053e890c05")
-NATIVE_CAPACITY_RVA = 0x9E0A6A0
+PUMP_QUOTE_HOOK = 0x144d454da
+PUMP_QUOTE_ORIGINAL = bytes.fromhex("f30f10055ef20d05")
+PUMP_QUOTE_TOLERANCE = 0x149e24740
+NATIVE_CAPACITY_RVA = 0x9e21750
 CAPACITY_ENTRY_RVAS = (
-    0x9F61830,  # App trailer configuration
-    0xA1A1114,  # Yard pump's per-trailer-type prompt and session limits
-    0xB1DCC84,  # Simulation trailer configuration
-    0xB336A90,  # Save restore cap for the native trailer type
+    0x9f78aa8,  # App trailer configuration
+    0xa1b7fac,  # Yard pump's per-trailer-type prompt and session limits
+    0xb1f36d4,  # Simulation trailer configuration
+    0xb352cf8,  # Save restore cap for the native trailer type
 )
 # RVAs of the signed disp32 operands. Each belongs to a native FuelTrailer path.
 CAPACITY_USES = {
-    0x4B430E5: "vehicle HUD capacity",
-    0x4D4550D: "pump interaction availability",
-    0x4D4560D: "pump interaction availability",
-    0x4D45EA8: "pump transfer target",
-    0x7501D43: "simulation fuel destination clamp",
-    0x7501D86: "simulation fuel destination clamp",
-    0x7502927: "simulation trailer fill calculation",
-    0x75040DC: "simulation trailer fuel limit",
-    0x76D344D: "equipment fuel capacity",
-    0x76D349E: "equipment fuel capacity",
+    0x4b431f5: "vehicle HUD capacity",
+    0x4d45cad: "pump interaction availability",
+    0x4d45dad: "pump interaction availability",
+    0x4d46648: "pump transfer target",
+    0x7508093: "simulation fuel destination clamp",
+    0x75080d6: "simulation fuel destination clamp",
+    0x7508c77: "simulation trailer fill calculation",
+    0x750a42c: "simulation trailer fuel limit",
+    0x76dd88d: "equipment fuel capacity",
+    0x76dd8de: "equipment fuel capacity",
 }
-DEALER_TITLE_RVA = 0xA0BD8AF
+DEALER_TITLE_RVA = 0xa0d43c7
 NATIVE_TITLE = b"MOBILE FUEL BOWSER"
 TANKER_TITLE = b"Ready-Set-Gas Semi"
-DEALER_DESCRIPTION_RVA = 0xA0BD8C1
+DEALER_DESCRIPTION_RVA = 0xa0d43d9
 NATIVE_DESCRIPTION = b"Carry four thousand litres from the yard pump and refuel machines in the field."
 TANKER_DESCRIPTION = b"Haul 25,000 litres with a semi and refuel your machines from this fuel trailer."
 SECTIONS = (
@@ -88,7 +89,7 @@ rsg_capacity: .float 25000.0
     linker_script = work / "tanker.ld"
     external_symbols = {
         **READER_SYMBOLS,
-        "rsg_stock_quote_tolerance": 0x149E0D680,
+        "rsg_stock_quote_tolerance": PUMP_QUOTE_TOLERANCE,
         "rsg_quote_continue": PUMP_QUOTE_HOOK + len(PUMP_QUOTE_ORIGINAL),
     }
     module_sources = []
@@ -147,7 +148,7 @@ def build(kind, source_path, model_path, work, modules):
     }[kind]
     with source_path.open("rb") as origin, mmap.mmap(origin.fileno(), 0, access=mmap.ACCESS_READ) as source:
         if sha256(source) != expected_hash:
-            raise ValueError(f"{source_path} does not match verified Groundwork 0.1.4.7 {kind}")
+            raise ValueError(f"{source_path} does not match verified Groundwork 0.1.4.8 {kind}")
         pe = PE(source)
         if (pe.n_sections, pe.base, pe.raw_align, pe.section_align) != (expected_sections, 0x140000000, 0x200, 0x1000):
             raise ValueError("Unexpected PE header")
@@ -276,7 +277,7 @@ def main():
     input_hashes = {variant["inputSha256"] for variant in variants}
     candidates = json.loads((SOURCE / "legacy_variants.json").read_text(encoding="utf-8"))
     manifest = {
-        "gameVersion": "0.1.4.7",
+        "gameVersion": "0.1.4.8",
         "assets": [{"assetFile": model_path.name, "assetPath": ASSET_PATH, "assetSha256": sha256(model)}],
         "variants": variants,
         "legacyVariants": [variant for variant in candidates if variant["inputSha256"] in input_hashes],

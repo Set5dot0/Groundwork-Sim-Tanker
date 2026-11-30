@@ -1,229 +1,229 @@
 {
   "edits": [
     {
-      "rva": "0x9f6182c",
+      "rva": "0x9f78aa4",
       "before": "00808944",
       "after": "0080ed45",
       "description": "Fuel trailer presentation dry mass in kilograms"
     },
     {
-      "rva": "0x9f6183c",
+      "rva": "0x9f78ab4",
       "before": "7b140e3f",
       "after": "9a99993f",
       "description": "Fuel trailer presentation fifth-wheel coupling height"
     },
     {
-      "rva": "0x9f61840",
+      "rva": "0x9f78ab8",
       "before": "9a991940",
       "after": "ae478140",
       "description": "Fuel trailer presentation fifth-wheel forward offset"
     },
     {
-      "rva": "0x9f61854",
+      "rva": "0x9f78acc",
       "before": "f628ec3f",
       "after": "e3a52b40",
       "description": "Fuel trailer presentation overall trailer width"
     },
     {
-      "rva": "0x9f61858",
+      "rva": "0x9f78ad0",
       "before": "7b145640",
       "after": "33333341",
       "description": "Fuel trailer presentation overall trailer length"
     },
     {
-      "rva": "0x9f61868",
+      "rva": "0x9f78ae0",
       "before": "eb51b8bd",
       "after": "cdcc1cc0",
       "description": "Fuel trailer presentation forward axle longitudinal center"
     },
     {
-      "rva": "0x9f6186c",
+      "rva": "0x9f78ae4",
       "before": "00000000",
       "after": "1f856bc0",
       "description": "Fuel trailer presentation middle axle longitudinal center"
     },
     {
-      "rva": "0x9f61870",
+      "rva": "0x9f78ae8",
       "before": "eb51b83d",
       "after": "b81e9dc0",
       "description": "Fuel trailer presentation rear axle longitudinal center"
     },
     {
-      "rva": "0x9f61874",
+      "rva": "0x9f78aec",
       "before": "48e15abf",
       "after": "666686bf",
       "description": "Fuel trailer presentation negative-X wheel centers"
     },
     {
-      "rva": "0x9f61878",
+      "rva": "0x9f78af0",
       "before": "48e15a3f",
       "after": "6666863f",
       "description": "Fuel trailer presentation positive-X wheel centers"
     },
     {
-      "rva": "0x9f6187c",
+      "rva": "0x9f78af4",
       "before": "1e85cb3e",
       "after": "c520103f",
       "description": "Fuel trailer presentation wheel radius"
     },
     {
-      "rva": "0xb1dcc80",
+      "rva": "0xb1f36d0",
       "before": "00808944",
       "after": "0080ed45",
       "description": "Fuel trailer simulation dry mass in kilograms"
     },
     {
-      "rva": "0xb1dcc90",
+      "rva": "0xb1f36e0",
       "before": "7b140e3f",
       "after": "9a99993f",
       "description": "Fuel trailer simulation fifth-wheel coupling height"
     },
     {
-      "rva": "0xb1dcc94",
+      "rva": "0xb1f36e4",
       "before": "9a991940",
       "after": "ae478140",
       "description": "Fuel trailer simulation fifth-wheel forward offset"
     },
     {
-      "rva": "0xb1dcca8",
+      "rva": "0xb1f36f8",
       "before": "f628ec3f",
       "after": "e3a52b40",
       "description": "Fuel trailer simulation overall trailer width"
     },
     {
-      "rva": "0xb1dccac",
+      "rva": "0xb1f36fc",
       "before": "7b145640",
       "after": "33333341",
       "description": "Fuel trailer simulation overall trailer length"
     },
     {
-      "rva": "0xb1dccbc",
+      "rva": "0xb1f370c",
       "before": "eb51b8bd",
       "after": "cdcc1cc0",
       "description": "Fuel trailer simulation forward axle longitudinal center"
     },
     {
-      "rva": "0xb1dccc0",
+      "rva": "0xb1f3710",
       "before": "00000000",
       "after": "1f856bc0",
       "description": "Fuel trailer simulation middle axle longitudinal center"
     },
     {
-      "rva": "0xb1dccc4",
+      "rva": "0xb1f3714",
       "before": "eb51b83d",
       "after": "b81e9dc0",
       "description": "Fuel trailer simulation rear axle longitudinal center"
     },
     {
-      "rva": "0xb1dccc8",
+      "rva": "0xb1f3718",
       "before": "48e15abf",
       "after": "666686bf",
       "description": "Fuel trailer simulation negative-X wheel centers"
     },
     {
-      "rva": "0xb1dcccc",
+      "rva": "0xb1f371c",
       "before": "48e15a3f",
       "after": "6666863f",
       "description": "Fuel trailer simulation positive-X wheel centers"
     },
     {
-      "rva": "0xb1dccd0",
+      "rva": "0xb1f3720",
       "before": "1e85cb3e",
       "after": "c520103f",
       "description": "Fuel trailer simulation wheel radius"
     },
     {
-      "rva": "0xa19a0e4",
+      "rva": "0xa1b0c7c",
       "before": "0000403f",
       "after": "0000803f",
       "description": "Fuel trailer full-size GLB scale"
     },
     {
-      "rva": "0xa1b12e0",
-      "before": "77dbc0f9",
-      "after": "ffdbc0f9",
+      "rva": "0xa1c89b4",
+      "before": "c3e7d9f9",
+      "after": "4be8d9f9",
       "description": "Fuel trailer six-wheel animation and suspension rig"
     },
     {
-      "rva": "0xb1d2090",
+      "rva": "0xb1e89d0",
       "before": "0000703f9a9919be00000000",
       "after": "713d2a40cdccccbdcdcccc3d",
       "description": "Fuel tank collider center"
     },
     {
-      "rva": "0xb1d20a0",
+      "rva": "0xb1e89e0",
       "before": "0000703f",
       "after": "713d2a40",
       "description": "Fuel tank collider rotational Y"
     },
     {
-      "rva": "0xb1d20b4",
+      "rva": "0xb1e89f4",
       "before": "0000703f",
       "after": "713d2a40",
       "description": "Fuel tank collider local Y"
     },
     {
-      "rva": "0xb1d20c0",
+      "rva": "0xb1e8a00",
       "before": "2a5c4f3f9999493f",
       "after": "9a99993fd7a3703f",
       "description": "Fuel tank collider lateral and vertical half-extents"
     },
     {
-      "rva": "0x788cd9c",
+      "rva": "0x789ebbc",
       "before": "713d6a3f",
       "after": "9a999140",
       "description": "Fuel tank collider longitudinal half-extent"
     },
     {
-      "rva": "0x788ccd6",
-      "before": "163f3002",
-      "after": "be539403",
+      "rva": "0x789eaf6",
+      "before": "f6903002",
+      "after": "de9e9403",
       "description": "Fuel tank collider negative Z operand"
     },
     {
-      "rva": "0x788cd5b",
-      "before": "49735602",
-      "after": "35539403",
+      "rva": "0x789eb7b",
+      "before": "29c55602",
+      "after": "559e9403",
       "description": "Fuel tank collider local Z operand"
     },
     {
-      "rva": "0xb1d20d0",
+      "rva": "0xb1e8a10",
       "before": "0100b83f",
       "after": "cdccccbd",
       "description": "Fuel trailer frame collider local Z"
     },
     {
-      "rva": "0xb1d20e0",
+      "rva": "0xb1e8a20",
       "before": "6666063f0100b83f",
       "after": "3333b33fcdccccbd",
       "description": "Fuel trailer frame collider rotational Y and Z"
     },
     {
-      "rva": "0xb1d20f4",
+      "rva": "0xb1e8a34",
       "before": "6666063f",
       "after": "3333b33f",
       "description": "Fuel trailer frame collider local Y"
     },
     {
-      "rva": "0xb1d2100",
+      "rva": "0xb1e8a40",
       "before": "eb51b83e6766663e",
       "after": "f6289c3fec51383e",
       "description": "Fuel trailer frame collider lateral and vertical half-extents"
     },
     {
-      "rva": "0x788ce69",
+      "rva": "0x789ec89",
       "before": "cecc1c3f",
       "after": "0000b040",
       "description": "Fuel trailer frame collider longitudinal half-extent"
     },
     {
-      "rva": "0x788cdcd",
-      "before": "f72a9403",
-      "after": "0f539403",
+      "rva": "0x789ebed",
+      "before": "c7769403",
+      "after": "2f9e9403",
       "description": "Fuel trailer frame collider Y operand"
     },
     {
-      "rva": "0x9f752a1",
+      "rva": "0x9f8c529",
       "before": "226675656c2d747261696c65722e676c62223a205b0a202020207b226b696e64223a20225461696c4272616b65222c2022706f736974696f6e223a205b2d302e36352c20302e372c202d312e303835375d2c20227961775f64656772656573223a203138302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727431227d2c0a202020207b226b696e64223a202246726f6e744d61726b6572222c2022706f736974696f6e223a205b2d302e362c20312e31352c202d302e363235355d2c20227961775f64656772656573223a20302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727431227d2c0a202020207b226b696e64223a2022536964654d61726b6572222c2022706f736974696f6e223a205b2d302e363634332c20312e31352c202d302e36355d2c20227961775f64656772656573223a202d39302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727431227d2c0a202020207b226b696e64223a2022536964654d61726b6572222c2022706f736974696f6e223a205b2d302e353131342c20312e31352c20302e37355d2c20227961775f64656772656573223a202d39302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727432227d2c0a202020207b226b696e64223a20225461696c4272616b65222c2022706f736974696f6e223a205b302e36352c20302e372c202d302e393934345d2c20227961775f64656772656573223a203138302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727431227d2c0a202020207b226b696e64223a202246726f6e744d61726b6572222c2022706f736974696f6e223a205b302e362c20312e31352c202d302e363235355d2c20227961775f64656772656573223a20302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727431227d2c0a202020207b226b696e64223a2022536964654d61726b6572222c2022706f736974696f6e223a205b302e363333342c20312e31352c202d302e36355d2c20227961775f64656772656573223a2039302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727431227d2c0a202020207b226b696e64223a2022536964654d61726b6572222c2022706f736974696f6e223a205b302e353336312c20312e31352c20302e37355d2c20227961775f64656772656573223a2039302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727432227d2c0a202020207b226b696e64223a2022426561636f6e222c2022706f736974696f6e223a205b302e342c20322e323032382c20302e335d2c20227961775f64656772656573223a20302c20226d6f756e74223a2022426f6479222c202273757266616365223a20224675656c5f547261696c65725f426f64795f6c616d6265727432227d0a20205d2c0a",
       "after": "226675656c2d747261696c65722e676c62223a5b7b226b696e64223a225461696c4272616b65222c22706f736974696f6e223a5b2d312e31332c312e3135362c2d352e3531365d2c227961775f64656772656573223a3138302c226d6f756e74223a22426f6479222c2273757266616365223a224675656c5f547261696c65725f426f64795f6c616d6265727431227d2c7b226b696e64223a2246726f6e744d61726b6572222c22706f736974696f6e223a5b2d302e38382c312e35352c352e3033375d2c227961775f64656772656573223a302c226d6f756e74223a22426f6479222c2273757266616365223a224675656c5f547261696c65725f426f64795f6c616d6265727432227d2c7b226b696e64223a22536964654d61726b6572222c22706f736974696f6e223a5b2d312e32362c312e35372c2d342e36345d2c227961775f64656772656573223a2d39302c226d6f756e74223a22426f6479222c2273757266616365223a224675656c5f547261696c65725f426f64795f6c616d6265727432227d2c7b226b696e64223a22536964654d61726b6572222c22706f736974696f6e223a5b2d312e32362c312e35372c332e38395d2c227961775f64656772656573223a2d39302c226d6f756e74223a22426f6479222c2273757266616365223a224675656c5f547261696c65725f426f64795f6c616d6265727432227d2c7b226b696e64223a225461696c4272616b65222c22706f736974696f6e223a5b312e31332c312e3135362c2d352e3531365d2c227961775f64656772656573223a3138302c226d6f756e74223a22426f6479222c2273757266616365223a224675656c5f547261696c65725f426f64795f6c616d6265727431227d2c7b226b696e64223a2246726f6e744d61726b6572222c22706f736974696f6e223a5b302e38382c312e35352c352e3033375d2c227961775f64656772656573223a302c226d6f756e74223a22426f6479222c2273757266616365223a224675656c5f547261696c65725f426f64795f6c616d6265727432227d2c7b226b696e64223a22536964654d61726b6572222c22706f736974696f6e223a5b312e32362c312e35372c2d342e36345d2c227961775f64656772656573223a39302c226d6f756e74223a22426f6479222c2273757266616365223a224675656c5f547261696c65725f426f64795f6c616d6265727432227d2c7b226b696e64223a22536964654d61726b6572222c22706f736974696f6e223a5b312e32362c312e35372c332e38395d2c227961775f64656772656573223a39302c226d6f756e74223a22426f6479222c2273757266616365223a224675656c5f547261696c65725f426f64795f6c616d6265727432227d5d2c0a2020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020202020",
       "description": "Fuel trailer brake, side and front lamp positions"
