@@ -12,6 +12,7 @@ OUTPUT.mkdir(parents=True, exist_ok=True)
 ROOT = bpy.data.objects["ReadySetGas"]
 GAME = ROOT.users_collection[0]
 WHEEL_PREFIX = "Platform_Trailer_Wheels_"
+LANDING_LEG = "Platform_Trailer_Landing_Leg"
 STOP = "Fuel_Trailer_Body_lambert1"
 MARKER = "Fuel_Trailer_Body_lambert2"
 LAMP_NAMES = (STOP, MARKER)
@@ -179,12 +180,37 @@ def fit_rear_mounts():
         tube("Catwalk landing support", seat, game_point((x, 3.630, z)), 0.037, dark)
 
 
+def landing_parts():
+    return [obj for obj in ROOT.children if obj.name.startswith(("Parking leg foot", "Parking leg inner tube"))]
+
+
+def fit_landing_legs():
+    parts = landing_parts()
+    if len(parts) != 4:
+        raise ValueError("Expected two landing pads and two inner shafts")
+    for obj in parts:
+        transform = obj.matrix_world.copy()
+        inverse = transform.inverted()
+        points = [transform @ vertex.co for vertex in obj.data.vertices]
+        bottom = min(point.z for point in points)
+        top = max(point.z for point in points)
+        # Blender's Z is the game's Y. Leave each shaft inside its fixed
+        # sleeve with the feet down and with the native 0.42 m lift applied.
+        new_bottom, new_top = (0.0, top - bottom) if "foot" in obj.name else (0.076, top)
+        for vertex, point in zip(obj.data.vertices, points):
+            point.z = new_bottom + (point.z - bottom) * (new_top - new_bottom) / (top - bottom)
+            vertex.co = inverse @ point
+        obj.data.update()
+
+
 revision = ROOT.get("TankerRigRevision")
-if revision not in ("0.3.3", "0.3.4"):
+if revision not in ("0.3.3", "0.3.4", "0.3.5"):
     fit_geometry()
-if revision != "0.3.4":
+if revision not in ("0.3.4", "0.3.5"):
     fit_rear_mounts()
-    ROOT["TankerRigRevision"] = "0.3.4"
+if revision != "0.3.5":
+    fit_landing_legs()
+    ROOT["TankerRigRevision"] = "0.3.5"
 bpy.context.preferences.filepaths.save_version = 0
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT / "Ready-Set-Gas_Semi.blend"))
@@ -198,9 +224,15 @@ for obj in list(GAME.objects):
         for modifier in list(obj.modifiers):
             bpy.ops.object.modifier_apply(modifier=modifier.name)
 
+moving_legs = join(landing_parts())
+moving_legs.data.transform(ROOT.matrix_world.inverted() @ moving_legs.matrix_world)
+moving_legs.matrix_parent_inverse = Matrix.Identity(4)
+moving_legs.matrix_basis = Matrix.Identity(4)
+moving_legs.name = moving_legs.data.name = LANDING_LEG
+
 wheels = [obj for obj in ROOT.children if obj.name.startswith(WHEEL_PREFIX)]
 for pivot in [ROOT, *wheels]:
-    meshes = [obj for obj in pivot.children if obj.type == "MESH" and obj.name not in LAMP_NAMES]
+    meshes = [obj for obj in pivot.children if obj.type == "MESH" and obj.name not in (*LAMP_NAMES, LANDING_LEG)]
     model = join(meshes)
     if pivot == ROOT:
         model.name = "Fuel_Trailer_Body"
@@ -277,6 +309,23 @@ for index in sorted(color_accessors):
 
 for material in data["materials"]:
     material.setdefault("pbrMetallicRoughness", {})["baseColorFactor"] = [1, 1, 1, 1]
+used_views = {accessor["bufferView"] for accessor in data["accessors"]}
+used_views.update(image["bufferView"] for image in data.get("images", []) if "bufferView" in image)
+compacted = bytearray()
+views = []
+view_indices = {}
+for index in sorted(used_views):
+    view = data["bufferViews"][index]
+    start = view.get("byteOffset", 0)
+    compacted.extend(b"\0" * (-len(compacted) % 4))
+    view_indices[index] = len(views)
+    views.append(dict(view, byteOffset=len(compacted)))
+    compacted.extend(binary[start:start + view["byteLength"]])
+for entry in (*data["accessors"], *data.get("images", [])):
+    if "bufferView" in entry:
+        entry["bufferView"] = view_indices[entry["bufferView"]]
+data["bufferViews"] = views
+binary = compacted
 binary.extend(b"\0" * (-len(binary) % 4))
 data["buffers"][0]["byteLength"] = len(binary)
 document = json.dumps(data, ensure_ascii=True, separators=(",", ":")).encode()

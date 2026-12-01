@@ -2,12 +2,14 @@
 
 A 13.7 m (45 ft) three-axle fuel tanker for Windows Groundwork Simulator. It holds **25,000 L** and uses the game's fifth-wheel coupling, yard pump, and equipment refueling.
 
-- **Groundwork 0.1.4.8** · [Ready-Set-Gas v0.3.4](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/tag/v0.3.4)
+- **Groundwork 0.1.4.8** · [Ready-Set-Gas v0.3.5](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/tag/v0.3.5)
 - **Groundwork 0.1.4.7** · [Ready-Set-Gas v0.2.0](Downloads/Ready-Set-Gas_Semi_v0.2.0.zip)
 
 [Mod launcher](https://github.com/Set5dot0/groundwork-mod-loader)
 
 Version 0.3.4 adds a frame crossbar for the three center rear markers and mounts both ladder posts to the frame, tank, and catwalk. It also includes the fifth-wheel alignment, saved trailer restoration, trailer light mounts, dealer artwork, and the Ready-Set-Gas model in Machine Transport. Combined native [Machine Transport source](https://github.com/Set5dot0/groundwork-mod-loader/tree/v0.2.22/Composition/Transport).
+
+Version 0.3.5 deploys the landing feet to wheel level when parked. The inner shafts and feet retract when hitched, using the native trailer animation. Existing saved tankers use the updated model.
 
 ## Install and play
 
@@ -21,4 +23,4 @@ Trailers purchased with the earlier replacement version load as stock Fuel Trail
 
 The release ZIP includes the installer and removal scripts, editable Blender model, game GLB, size comparison, and patch source. Offline tests verified the separate dealer entries, purchase and delivery, saved identity, hitching, fuel, and lights. A full Steam playtest is pending.
 
-v0.3.4 ZIP SHA-256 `98ae550192b849e4c82f0245d9d1e431377254d8223d7d51d8c4931ba1daecfb`.
+v0.3.5 ZIP SHA-256 `c0f63f8cb44054e2fb4f1c68ecbbf8310ea43cfe1876faa6513ac1034a53a1e3`.

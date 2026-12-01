@@ -4,7 +4,7 @@
     {
       "assetFile": "Ready-Set-Gas_Semi.glb",
       "assetPath": "models/ready-set-gas-semi.glb",
-      "assetSha256": "81842f3158db5a7bd94cd33405019901a134290726e74a919b5988ff476c82a9"
+      "assetSha256": "07b25e23d2b64abe4c945b333643c29407edc823a467cc9b07e934e6ad4fccae"
     },
     {
       "assetFile": "Ready-Set-Gas_Semi_Store_Card.png",
@@ -17,7 +17,7 @@
       "kind": "original",
       "inputSha256": "c16d7b048c2492c731de1aa2f9dfa5c05ec05dbfb58a4da1aab1987f1b050d7c",
       "inputSize": 216959928,
-      "outputSha256": "d83a877fa5aed5c29d45f8d824990ec3361c5ab812ccdb0b5c51243fb1990789",
+      "outputSha256": "af8ad15562757ed8cf99c87a6a64e05c4ba4a55cdd4063b57e3d8185a3f43d0d",
       "outputSize": 221311416,
       "insertOffset": 216945152,
       "changes": [
@@ -44,7 +44,7 @@
         {
           "offset": 368,
           "before": "bc2cef0c",
-          "after": "9930310d"
+          "after": "0375310d"
         },
         {
           "offset": 448,
@@ -623,7 +623,7 @@
       "kind": "menu-selector",
       "inputSha256": "ed4c446a5f5f693cf8eee1de0b8922fa73d0b1a2a235ea565a9927bbffc7f9d7",
       "inputSize": 216961464,
-      "outputSha256": "36f9a07eaffd924b8690966c5b7816a8ca74ddc1b051b0fe0fa632dc24b21678",
+      "outputSha256": "eb0272de8e01fd008939869da1b8fbc545deb3e1940c52192a469606fa14af73",
       "outputSize": 221312952,
       "insertOffset": 216946688,
       "changes": [
@@ -650,7 +650,7 @@
         {
           "offset": 368,
           "before": "c249ef0c",
-          "after": "95b5310d"
+          "after": "00fa300d"
         },
         {
           "offset": 448,
@@ -1227,6 +1227,14 @@
     }
   ],
   "legacyVariants": [
+    {
+      "inputSha256": "c16d7b048c2492c731de1aa2f9dfa5c05ec05dbfb58a4da1aab1987f1b050d7c",
+      "outputSha256": "d83a877fa5aed5c29d45f8d824990ec3361c5ab812ccdb0b5c51243fb1990789"
+    },
+    {
+      "inputSha256": "ed4c446a5f5f693cf8eee1de0b8922fa73d0b1a2a235ea565a9927bbffc7f9d7",
+      "outputSha256": "36f9a07eaffd924b8690966c5b7816a8ca74ddc1b051b0fe0fa632dc24b21678"
+    },
     {
       "inputSha256": "c16d7b048c2492c731de1aa2f9dfa5c05ec05dbfb58a4da1aab1987f1b050d7c",
       "outputSha256": "6245d7c75e07c658dc6b9f81bf5563ec4370be419c124f88cdfe49e79421fc30"

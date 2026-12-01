@@ -41,3 +41,8 @@ file with:
 ```sh
 blender -b ../Ready-Set-Gas_Semi.blend --python Render/rebuild_model.py -- /path/to/output
 ```
+
+In v0.3.5, the inner rods and pads export as the native
+`Platform_Trailer_Landing_Leg` node. The pads sit at the tyre contact
+plane when deployed and rise 0.42 m when hitched. The outer sleeves and
+braces are part of the chassis.

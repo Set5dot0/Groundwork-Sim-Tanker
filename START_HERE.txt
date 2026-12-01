@@ -1,4 +1,4 @@
-READY-SET-GAS SEMI TANKER 0.3.4
+READY-SET-GAS SEMI TANKER 0.3.5
 Groundwork Simulator fuel tanker by SetAName
 
 This version adds a separate 45-foot (13.70 m), 25,000 L semi tanker. The
@@ -14,6 +14,8 @@ physical frame brackets. Existing Ready-Set-Gas save IDs carry over.
 
 The three center rear markers sit on a crossbar fixed to the frame.
 Both ladder posts mount to the rear frame, tank and top catwalk.
+The telescoping landing legs deploy to wheel level when unhitched
+and retract when connected to a tractor.
 
 Install
 1. Extract this ZIP and close the game.
@@ -26,9 +28,9 @@ Install
 
 Compatible with the verified Windows Groundwork Simulator 0.1.4.8 stock
 binary and the matching Menu Map Selector v0.3.3 binary. For multiple mods,
-use a matching Mod Launcher profile that includes tanker v0.3.4.
+use a matching Mod Launcher profile that includes tanker v0.3.5.
 
-Matching standalone v0.3.3, v0.3.2, v0.3.1, v0.3.0 and v0.2.1 installations can be upgraded
+Matching standalone v0.3.4, v0.3.3, v0.3.2, v0.3.1, v0.3.0 and v0.2.1 installations can be upgraded
 using their existing verified backup. Trailers bought with the replacement build were
 saved as ordinary Fuel Trailers. They return to stock and may lose litres
 above 4,000 on load. Buy the new dealer item to get a separately saved semi.
