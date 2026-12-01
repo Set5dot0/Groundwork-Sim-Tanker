@@ -1,0 +1,100 @@
+{
+  "hooks": [
+    {
+      "rva": "0x4c3ef17",
+      "before": "488d05b25f4905c3",
+      "symbol": "rsg_paid_descriptor",
+      "description": "Resolve the separate fuel trailer dealer item only for subtype 1"
+    },
+    {
+      "rva": "0x3099b98",
+      "before": "4585c075bb",
+      "symbol": "rsg_dealer_action_equal",
+      "description": "Distinguish the stock trailer and tanker in selection and buy actions"
+    },
+    {
+      "rva": "0x4c3e9cf",
+      "before": "ba0c000000488d051af24905c3",
+      "symbol": "rsg_paid_key",
+      "description": "Return the separate dealer purchase and ledger key"
+    },
+    {
+      "rva": "0x4b89a00",
+      "before": "4883ec584180f804",
+      "symbol": "rsg_purchase_preview",
+      "description": "Predict the same stable tanker identity as the delivery"
+    },
+    {
+      "rva": "0x4c3750f",
+      "before": "888ff0110000",
+      "symbol": "rsg_paid_queue",
+      "description": "Pass Ready-Set-Gas identity through the accepted native trailer purchase"
+    },
+    {
+      "rva": "0x7503a1a",
+      "before": "0fb698f0110000",
+      "symbol": "rsg_delivery_kind",
+      "description": "Construct a native fuel trailer from a marked purchase"
+    },
+    {
+      "rva": "0x7503a92",
+      "before": "e8695e3900",
+      "symbol": "rsg_delivery_id_request",
+      "description": "Use the custom stable identity in the delivery call"
+    },
+    {
+      "rva": "0x7899954",
+      "before": "410fb6c0c1e003488d0d9e93ab03488b0c0848898c24a8000000488d0dab93ab03488b0408",
+      "symbol": "rsg_id_reserved_trailers",
+      "description": "Use the branded ID stem when saved IDs are reserved"
+    },
+    {
+      "rva": "0x7899b9d",
+      "before": "410fb6c0c1e003488d0d5591ab03",
+      "symbol": "rsg_id_unreserved_trailers",
+      "description": "Use the branded ID stem with no saved reservations"
+    },
+    {
+      "rva": "0x78999f3",
+      "before": "488d153a0b9e03",
+      "symbol": "rsg_id_format_reserved",
+      "description": "Format the branded identity while checking saved reservations"
+    },
+    {
+      "rva": "0x7899c1b",
+      "before": "488d1512099e03",
+      "symbol": "rsg_id_format_active",
+      "description": "Format the branded identity while checking the active fleet"
+    },
+    {
+      "rva": "0x7899cb3",
+      "before": "488d3d7a089e03",
+      "symbol": "rsg_id_format_empty",
+      "description": "Format the first branded identity in an empty fleet"
+    }
+  ],
+  "symbols": {
+    "rsg_stock_fuel_row": "0x14a0d4ed0",
+    "rsg_stock_action_compare_subtype": "0x143099b9d",
+    "rsg_stock_action_compare_done": "0x143099b58",
+    "rsg_stock_fuel_key": "0x14a0ddbf5",
+    "rsg_stock_preview_continue": "0x144b89a08",
+    "rsg_stock_queue_continue": "0x144c37515",
+    "rsg_stock_kind_continue": "0x147503a21",
+    "rsg_stock_id_generate": "0x147899900",
+    "rsg_stock_id_names": "0x14b352d00",
+    "rsg_stock_id_lengths": "0x14b352d20",
+    "rsg_id_reserved_continue": "0x147899979",
+    "rsg_id_unreserved_continue": "0x147899bab",
+    "rsg_id_active_continue": "0x147899bc3",
+    "rsg_id_empty_continue": "0x147899ca4",
+    "rsg_stock_id_format": "0x14b27a534",
+    "rsg_id_format_reserved_continue": "0x1478999fa",
+    "rsg_id_format_active_continue": "0x147899c22",
+    "rsg_id_format_empty_continue": "0x147899cba",
+    "rsg_delivery_id_continue": "0x147503a97"
+  },
+  "sources": [
+    "dealer_purchase.S"
+  ]
+}

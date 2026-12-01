@@ -1,0 +1,14 @@
+{
+  "sources": ["rsg_trailer_persistence.S"],
+  "hooks": [
+    {
+      "address": 5492121995,
+      "symbol": "rsg_restore_saved_trailer_identity",
+      "original": "49390675d0"
+    }
+  ],
+  "symbols": {
+    "rsg_restore_saved_trailer_accept": 5492122000,
+    "rsg_restore_saved_trailer_skip": 5492121952
+  }
+}

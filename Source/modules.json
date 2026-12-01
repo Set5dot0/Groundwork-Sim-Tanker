@@ -1,0 +1,10 @@
+[
+  "identity.json",
+  "collision.json",
+  "dealer_catalogue.json",
+  "Fuel/fuel_capacity.json",
+  "Hitch/hitch.json",
+  "Render/render.json",
+  "Dealer/dealer_purchase.json",
+  "rsg_trailer_persistence.json"
+]

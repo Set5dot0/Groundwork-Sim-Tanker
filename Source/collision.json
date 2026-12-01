@@ -1,0 +1,16 @@
+{
+  "sources": ["tanker_collision.S", "tanker_boxes.c"],
+  "hooks": [
+    {
+      "rva": "0x789e8a5",
+      "before": "4155415456",
+      "symbol": "rsg_fuel_collision",
+      "description": "Build 45-foot tanker collision boxes for marked variants only"
+    }
+  ],
+  "symbols": {
+    "rsg_fuel_collision_resume": "0x14789e8aa",
+    "rsg_native_alloc": "0x148ede6b0",
+    "rsg_native_oom": "0x1493fbf95"
+  }
+}

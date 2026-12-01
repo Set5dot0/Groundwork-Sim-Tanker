@@ -1,0 +1,119 @@
+{
+  "sources": [
+    "rsg_trailer_render.S"
+  ],
+  "hooks": [
+    {
+      "address": "0x143af2c09",
+      "before": "440fb68e30020000",
+      "symbol": "rsg_render_new_kind",
+      "description": "Classify newly delivered trailers for rendering"
+    },
+    {
+      "address": "0x1443066a7",
+      "before": "440fb68f30020000",
+      "symbol": "rsg_render_saved_kind",
+      "description": "Classify saved trailers for rendering"
+    },
+    {
+      "address": "0x143f66d1a",
+      "before": "0fb68630020000",
+      "symbol": "rsg_render_wheel_kind",
+      "description": "Animate three axles on tagged tankers"
+    },
+    {
+      "address": "0x1444642b6",
+      "before": "44888d6d010000",
+      "symbol": "rsg_render_remember_tag",
+      "description": "Capture the model selector without changing the native fuel trailer kind"
+    },
+    {
+      "address": "0x1444642c9",
+      "before": "488d055815d505",
+      "symbol": "rsg_render_body_name",
+      "description": "Name the tagged trailer presentation root"
+    },
+    {
+      "address": "0x144464525",
+      "before": "488d0514d9d405",
+      "symbol": "rsg_render_model_path",
+      "description": "Load the tagged trailer from its own GLB path"
+    },
+    {
+      "address": "0x144464629",
+      "before": "488d05f811d505",
+      "symbol": "rsg_render_model_name",
+      "description": "Name the tagged trailer authored scene"
+    },
+    {
+      "address": "0x144464689",
+      "before": "f3420f1004a8",
+      "symbol": "rsg_render_model_scale",
+      "description": "Use actual model dimensions for tagged tankers"
+    },
+    {
+      "address": "0x143fe7fc3",
+      "before": "488d05ce35fa054889451848c745200c28000048c74530000000004889453848c745400c280000",
+      "symbol": "rsg_render_lamp_map",
+      "description": "Add an independent light layout while preserving stock trailer layouts"
+    },
+    {
+      "address": "0x1444643a4",
+      "before": "889de0000000",
+      "symbol": "rsg_render_light_presentation",
+      "description": "Identify the tagged trailer in the lamp renderer component"
+    },
+    {
+      "address": "0x143bfbe7d",
+      "before": "488d0dd4545b06",
+      "symbol": "rsg_render_light_update_key",
+      "description": "Update lamps from the tagged model layout"
+    },
+    {
+      "address": "0x143e48b20",
+      "before": "488d1531883606",
+      "symbol": "rsg_render_light_create_key",
+      "description": "Create lamps from the tagged model layout"
+    },
+    {
+      "address": "0x143e48e75",
+      "before": "488d0dbc843606",
+      "symbol": "rsg_render_light_name_key",
+      "description": "Use the tagged model name when naming lamp entities"
+    },
+    {
+      "address": "0x143bfc8e0",
+      "before": "f30f100c81",
+      "symbol": "rsg_render_light_scale",
+      "description": "Scale custom lamp positions to the actual model"
+    }
+  ],
+  "symbols": {
+    "rsg_render_new_kind_continue": "0x143af2c11",
+    "rsg_render_saved_kind_continue": "0x1443066af",
+    "rsg_render_wheel_kind_continue": "0x143f66d21",
+    "rsg_render_remember_tag_continue": "0x1444642bd",
+    "rsg_render_body_name_continue": "0x1444642df",
+    "rsg_render_model_name_continue": "0x14446463f",
+    "rsg_render_stock_body_name_continue": "0x1444642d0",
+    "rsg_render_stock_model_name_continue": "0x144464630",
+    "rsg_render_model_path_continue": "0x14446453b",
+    "rsg_render_stock_path_continue": "0x14446452c",
+    "rsg_render_model_scale_continue": "0x14446468f",
+    "rsg_render_lamp_map_continue": "0x143fe7fea",
+    "rsg_stock_trailer_name_table": "0x14a1b5828",
+    "rsg_stock_trailer_model_path_table": "0x14a1b1e60",
+    "rsg_stock_trailer_model_length_table": "0x14a1b1e40",
+    "rsg_stock_trailer_lamp_map": "0x149f8b598",
+    "rsg_render_light_presentation_continue": "0x1444643aa",
+    "rsg_render_light_update_key_continue": "0x143bfbec0",
+    "rsg_render_stock_light_update_key_continue": "0x143bfbe84",
+    "rsg_render_light_create_key_continue": "0x143e48b36",
+    "rsg_render_stock_light_create_key_continue": "0x143e48b27",
+    "rsg_render_light_name_key_continue": "0x143e48ebc",
+    "rsg_render_stock_light_name_key_continue": "0x143e48e7c",
+    "rsg_render_light_scale_continue": "0x143bfc8e5",
+    "rsg_stock_trailer_lamp_key_table": "0x14a1b1338",
+    "rsg_stock_trailer_lamp_key_lengths": "0x14a1b1358"
+  }
+}

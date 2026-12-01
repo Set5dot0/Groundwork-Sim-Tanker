@@ -1,0 +1,81 @@
+{
+  "sources": [
+    "rsg_fuel_capacity.S"
+  ],
+  "hooks": [
+    {
+      "rva": "0x4b431f1",
+      "before": "f30f100557e52d05",
+      "symbol": "rsg_hud_capacity",
+      "description": "Current tanker HUD fill fraction"
+    },
+    {
+      "rva": "0x4d454b9",
+      "before": "f30f10349a",
+      "symbol": "rsg_paid_quote_capacity",
+      "description": "Yard pump quote for the chosen trailer"
+    },
+    {
+      "rva": "0x4d454da",
+      "before": "f30f10055ef20d05",
+      "symbol": "rsg_paid_quote_tolerance",
+      "description": "Exact fill stop for the modded tanker only"
+    },
+    {
+      "rva": "0x4d45d42",
+      "before": "410f28cb7404410f28cc",
+      "symbol": "rsg_pump_first_candidate_capacity",
+      "description": "First eligible pump trailer's capacity"
+    },
+    {
+      "rva": "0x4d45e1a",
+      "before": "410f28d37404410f28d4",
+      "symbol": "rsg_pump_next_candidate_capacity",
+      "description": "Subsequent pump candidate trailer capacity"
+    },
+    {
+      "rva": "0x750808f",
+      "before": "f30f1015b9969102",
+      "symbol": "rsg_transfer_receiver_capacity",
+      "description": "Receiving trailer's transfer clamp"
+    },
+    {
+      "rva": "0x75080d2",
+      "before": "f30f100576969102",
+      "symbol": "rsg_paid_fill_capacity",
+      "description": "Receiving trailer's paid fill clamp"
+    },
+    {
+      "rva": "0x7508c73",
+      "before": "f30f1005d58a9102",
+      "symbol": "rsg_sim_fill_fraction_capacity",
+      "description": "Per-instance trailer fill fraction in simulation event"
+    },
+    {
+      "rva": "0x750a428",
+      "before": "f30f100520739102",
+      "symbol": "rsg_sim_trailer_fraction_capacity",
+      "description": "Per-instance trailer fill fraction in alternate simulation event"
+    },
+    {
+      "rva": "0x7899068",
+      "before": "f30f100c81",
+      "symbol": "rsg_restore_fuel_capacity",
+      "description": "Restore each native fuel trailer against its own capacity"
+    }
+  ],
+  "symbols": {
+    "rsg_stock_fuel_capacity": "0x149e21750",
+    "rsg_stock_quote_tolerance": "0x149e24740",
+    "rsg_hud_capacity_continue": "0x144b431f9",
+    "rsg_paid_quote_capacity_continue": "0x144d454be",
+    "rsg_paid_quote_tolerance_continue": "0x144d454e2",
+    "rsg_pump_first_candidate_continue": "0x144d45d4c",
+    "rsg_pump_next_candidate_continue": "0x144d45e24",
+    "rsg_transfer_receiver_continue": "0x147508097",
+    "rsg_paid_fill_continue": "0x1475080da",
+    "rsg_sim_fill_fraction_continue": "0x147508c7b",
+    "rsg_sim_trailer_fraction_continue": "0x14750a430",
+    "rsg_restore_fuel_capacity_continue": "0x14789906d"
+  }
+}

@@ -1,0 +1,402 @@
+{
+  "sources": [
+    "rsg_hitch.S"
+  ],
+  "hooks": [
+    {
+      "rva": "0x737fdd2",
+      "before": "4180f8010f87fd000000",
+      "symbol": "rsg_hitch_vehicle_step",
+      "description": "hitch vehicle step"
+    },
+    {
+      "rva": "0x789a88d",
+      "before": "4180f8010f87ef000000",
+      "symbol": "rsg_hitch_trailer_step",
+      "description": "hitch trailer step"
+    },
+    {
+      "rva": "0x78995e3",
+      "before": "80fa010f87a9000000",
+      "symbol": "rsg_hitch_restore",
+      "description": "hitch restore"
+    },
+    {
+      "rva": "0x7897fd5",
+      "before": "4180f8010f8641ffffff",
+      "symbol": "rsg_hitch_pickup_candidate",
+      "description": "hitch pickup candidate"
+    },
+    {
+      "rva": "0x78980a5",
+      "before": "4180f8010f8741ffffff",
+      "symbol": "rsg_hitch_tractor_candidate",
+      "description": "hitch tractor candidate"
+    },
+    {
+      "rva": "0x7897e92",
+      "before": "4983f9020f8384080000",
+      "symbol": "rsg_hitch_release",
+      "description": "hitch release"
+    },
+    {
+      "rva": "0x4b4730e",
+      "before": "4180f801771c",
+      "symbol": "rsg_hitch_hud",
+      "description": "hitch hud"
+    },
+    {
+      "rva": "0x4b47358",
+      "before": "0fb606498b04c7",
+      "symbol": "rsg_hitch_hud_config",
+      "description": "hitch hud config"
+    },
+    {
+      "rva": "0x7898bc5",
+      "before": "389d3002000075e3",
+      "symbol": "rsg_hitch_pickup_hint",
+      "description": "hitch pickup hint"
+    },
+    {
+      "rva": "0x78a1a14",
+      "before": "0fb69930020000",
+      "symbol": "rsg_hitch_height",
+      "description": "hitch height"
+    },
+    {
+      "rva": "0x73800d3",
+      "before": "e868de5100",
+      "symbol": "rsg_socket_vehicle_first",
+      "description": "socket vehicle first"
+    },
+    {
+      "rva": "0x738021d",
+      "before": "e81edd5100",
+      "symbol": "rsg_socket_vehicle_follow",
+      "description": "socket vehicle follow"
+    },
+    {
+      "rva": "0x7380428",
+      "before": "e813db5100",
+      "symbol": "rsg_socket_vehicle_joint",
+      "description": "socket vehicle joint"
+    },
+    {
+      "rva": "0x789ab51",
+      "before": "e8ea330000",
+      "symbol": "rsg_socket_trailer_first",
+      "description": "socket trailer first"
+    },
+    {
+      "rva": "0x789ac71",
+      "before": "e8ca320000",
+      "symbol": "rsg_socket_trailer_follow",
+      "description": "socket trailer follow"
+    },
+    {
+      "rva": "0x789ae70",
+      "before": "e8cb300000",
+      "symbol": "rsg_socket_trailer_joint",
+      "description": "socket trailer joint"
+    },
+    {
+      "rva": "0x78984eb",
+      "before": "e8505a0000",
+      "symbol": "rsg_socket_attach",
+      "description": "socket attach"
+    },
+    {
+      "rva": "0x7899dbc",
+      "before": "0fb6840630020000488d4c24244d89c64889d74c89c24189c0e866410000",
+      "symbol": "rsg_socket_reposition",
+      "description": "socket reposition"
+    },
+    {
+      "rva": "0x738277f",
+      "before": "e8bcb75100",
+      "symbol": "rsg_socket_vehicle_adjust",
+      "description": "socket vehicle adjust"
+    },
+    {
+      "rva": "0x789ca04",
+      "before": "450fb6bf30020000488d8dc00000004c89f24589f8e822150000",
+      "symbol": "rsg_socket_trailer_adjust",
+      "description": "socket trailer adjust"
+    },
+    {
+      "rva": "0x737fd8c",
+      "before": "488d05e532fd034a8b14c0",
+      "symbol": "rsg_config_drive_primary",
+      "description": "config drive primary"
+    },
+    {
+      "rva": "0x737ff96",
+      "before": "488d0ddb30fd034a8b0cc1",
+      "symbol": "rsg_config_drive_alignment",
+      "description": "config drive alignment"
+    },
+    {
+      "rva": "0x737fffc",
+      "before": "488d157530fd03488b04c2",
+      "symbol": "rsg_config_drive_kingpin",
+      "description": "config drive kingpin"
+    },
+    {
+      "rva": "0x73820fa",
+      "before": "488d0d770ffd03488b04c1",
+      "symbol": "rsg_config_drive_mass",
+      "description": "config drive mass"
+    },
+    {
+      "rva": "0x789811d",
+      "before": "488d0d54afab03488b04c1",
+      "symbol": "rsg_config_hitch_candidate",
+      "description": "config hitch candidate"
+    },
+    {
+      "rva": "0x789852b",
+      "before": "488d0d46abab03488b04c1",
+      "symbol": "rsg_config_hitch_attach",
+      "description": "config hitch attach"
+    },
+    {
+      "rva": "0x7899e37",
+      "before": "488d0d3a92ab03488b1cc1",
+      "symbol": "rsg_config_hitch_reposition",
+      "description": "config hitch reposition"
+    },
+    {
+      "rva": "0x789a847",
+      "before": "488d052a88ab034a8b3cc0",
+      "symbol": "rsg_config_step_primary",
+      "description": "config step primary"
+    },
+    {
+      "rva": "0x789aa29",
+      "before": "488d0d4886ab034a8b0cc1",
+      "symbol": "rsg_config_step_alignment",
+      "description": "config step alignment"
+    },
+    {
+      "rva": "0x789aa7b",
+      "before": "488d15f685ab03488b04c2",
+      "symbol": "rsg_config_step_kingpin",
+      "description": "config step kingpin"
+    },
+    {
+      "rva": "0x789c438",
+      "before": "488d0d396cab03488b04c1",
+      "symbol": "rsg_config_step_mass",
+      "description": "config step mass"
+    },
+    {
+      "rva": "0x789e46e",
+      "before": "488d0d034cab034c8b3408",
+      "symbol": "rsg_config_wheel",
+      "description": "config wheel"
+    },
+    {
+      "rva": "0x78a181c",
+      "before": "488d0d5518ab034a8b0cf1",
+      "symbol": "rsg_config_support",
+      "description": "config support"
+    },
+    {
+      "rva": "0x78a20e9",
+      "before": "488d0d880fab03488b0cc1",
+      "symbol": "rsg_config_suspension",
+      "description": "config suspension"
+    },
+    {
+      "rva": "0x7392e44",
+      "before": "488d0d2d02fc03488b04c1",
+      "symbol": "rsg_config_vehicle_distance",
+      "description": "config vehicle distance"
+    },
+    {
+      "rva": "0x74608ed",
+      "before": "488d0d8427ef034c8b34c1",
+      "symbol": "rsg_config_operation_clearance",
+      "description": "config operation clearance"
+    },
+    {
+      "rva": "0x788c2c8",
+      "before": "488d15a96dac03488b0cca",
+      "symbol": "rsg_config_sim_weight",
+      "description": "config sim weight"
+    },
+    {
+      "rva": "0x788c458",
+      "before": "488d0d196cac03488b3cc1",
+      "symbol": "rsg_config_transport",
+      "description": "config transport"
+    },
+    {
+      "rva": "0x788e618",
+      "before": "488d0d594aac03488b04c1",
+      "symbol": "rsg_config_position",
+      "description": "config position"
+    },
+    {
+      "rva": "0x7308aa3",
+      "before": "440fb68c10300200004f8b0cc8",
+      "symbol": "rsg_config_area",
+      "description": "config area"
+    },
+    {
+      "rva": "0x74f0784",
+      "before": "488b04c14c8b8380000000",
+      "symbol": "rsg_config_tractor_weight",
+      "description": "config tractor weight"
+    },
+    {
+      "rva": "0x3c66d28",
+      "before": "488d05f1b054064a8b34f0",
+      "symbol": "rsg_app_hud_config",
+      "description": "app hud config"
+    },
+    {
+      "rva": "0x3c66e04",
+      "before": "488d0515b054064a8b04f0",
+      "symbol": "rsg_app_hud_capacity",
+      "description": "app hud capacity"
+    },
+    {
+      "rva": "0x3f6875f",
+      "before": "488d15ba962406488b0cca",
+      "symbol": "rsg_app_ground_config",
+      "description": "app ground config"
+    },
+    {
+      "rva": "0x4462606",
+      "before": "0fb680300200004c8d150cf8d405498b04c2",
+      "symbol": "rsg_app_wheel_config",
+      "description": "app wheel config"
+    },
+    {
+      "rva": "0x789e4e5",
+      "before": "f3440f100c03",
+      "symbol": "rsg_wheel_right_track"
+    },
+    {
+      "rva": "0x789e70c",
+      "before": "f30f102c0b",
+      "symbol": "rsg_wheel_right_front"
+    },
+    {
+      "rva": "0x789e779",
+      "before": "f30f102c03",
+      "symbol": "rsg_wheel_right_middle"
+    },
+    {
+      "rva": "0x7380893",
+      "before": "488d05122ee703",
+      "symbol": "rsg_vehicle_support_origin"
+    },
+    {
+      "rva": "0x789b2ad",
+      "before": "488d05f8839503",
+      "symbol": "rsg_trailer_support_origin"
+    },
+    {
+      "rva": "0x78a169f",
+      "before": "488d1506209503",
+      "symbol": "rsg_tanker_support_length"
+    },
+    {
+      "rva": "0x73802ce",
+      "before": "80bf30020000017771",
+      "symbol": "rsg_vehicle_yaw_step"
+    },
+    {
+      "rva": "0x789ad07",
+      "before": "80be30020000017770",
+      "symbol": "rsg_trailer_yaw_step"
+    }
+  ],
+  "edits": [
+    {
+      "rva": "0x78a1a67",
+      "before": "4c8d250a16ab03",
+      "after": "90909090909090",
+      "description": "Reuse the per-trailer height configuration"
+    },
+    {
+      "rva": "0x78a1b15",
+      "before": "4b8b04fc",
+      "after": "4c89e090",
+      "description": "Read the selected height row"
+    }
+  ],
+  "symbols": {
+    "rsg_hitch_config_table": "0x14b353078",
+    "rsg_app_config_table": "0x14a1b1e20",
+    "rsg_hitch_native_socket": "0x14789df40",
+    "rsg_hitch_vehicle_step_next": "0x14737fddc",
+    "rsg_hitch_vehicle_step_pickup": "0x14737fed9",
+    "rsg_hitch_trailer_step_next": "0x14789a897",
+    "rsg_hitch_trailer_step_pickup": "0x14789a986",
+    "rsg_hitch_restore_next": "0x1478995ec",
+    "rsg_hitch_restore_pickup": "0x147899695",
+    "rsg_hitch_pickup_candidate_skip": "0x147897f20",
+    "rsg_hitch_pickup_candidate_accept": "0x1478980cd",
+    "rsg_hitch_tractor_candidate_skip": "0x147897ff0",
+    "rsg_hitch_tractor_candidate_accept": "0x1478980af",
+    "rsg_hitch_release_pickup": "0x147898720",
+    "rsg_hitch_release_tractor": "0x147897e9c",
+    "rsg_hitch_hud_tractor": "0x144b47314",
+    "rsg_hitch_hud_pickup": "0x144b47330",
+    "rsg_hitch_hud_config_next": "0x144b4735f",
+    "rsg_hitch_pickup_hint_skip": "0x147898bb0",
+    "rsg_hitch_pickup_hint_next": "0x147898bcd",
+    "rsg_hitch_height_next": "0x1478a1a1b",
+    "rsg_socket_vehicle_first_next": "0x1473800d8",
+    "rsg_socket_vehicle_follow_next": "0x147380222",
+    "rsg_socket_vehicle_joint_next": "0x14738042d",
+    "rsg_socket_trailer_first_next": "0x14789ab56",
+    "rsg_socket_trailer_follow_next": "0x14789ac76",
+    "rsg_socket_trailer_joint_next": "0x14789ae75",
+    "rsg_socket_attach_next": "0x1478984f0",
+    "rsg_socket_reposition_next": "0x147899dda",
+    "rsg_socket_vehicle_adjust_next": "0x147382784",
+    "rsg_socket_vehicle_adjust_solve": "0x147382b57",
+    "rsg_socket_trailer_adjust_next": "0x14789ca1e",
+    "rsg_socket_trailer_adjust_solve": "0x14789ccb4",
+    "rsg_config_drive_primary_next": "0x14737fd97",
+    "rsg_config_drive_alignment_next": "0x14737ffa1",
+    "rsg_config_drive_kingpin_next": "0x147380007",
+    "rsg_config_drive_mass_next": "0x147382105",
+    "rsg_config_hitch_candidate_next": "0x147898128",
+    "rsg_config_hitch_attach_next": "0x147898536",
+    "rsg_config_hitch_reposition_next": "0x147899e42",
+    "rsg_config_step_primary_next": "0x14789a852",
+    "rsg_config_step_alignment_next": "0x14789aa34",
+    "rsg_config_step_kingpin_next": "0x14789aa86",
+    "rsg_config_step_mass_next": "0x14789c443",
+    "rsg_config_wheel_next": "0x14789e479",
+    "rsg_config_support_next": "0x1478a1827",
+    "rsg_config_suspension_next": "0x1478a20f4",
+    "rsg_config_vehicle_distance_next": "0x147392e4f",
+    "rsg_config_operation_clearance_next": "0x1474608f8",
+    "rsg_config_sim_weight_next": "0x14788c2d3",
+    "rsg_config_transport_next": "0x14788c463",
+    "rsg_config_position_next": "0x14788e623",
+    "rsg_config_area_next": "0x147308ab0",
+    "rsg_config_tractor_weight_next": "0x1474f078f",
+    "rsg_app_hud_config_next": "0x143c66d33",
+    "rsg_app_hud_capacity_next": "0x143c66e0f",
+    "rsg_app_ground_config_next": "0x143f6876a",
+    "rsg_app_wheel_config_next": "0x144462618",
+    "rsg_wheel_right_track_next": "0x14789e4eb",
+    "rsg_wheel_right_front_next": "0x14789e711",
+    "rsg_wheel_right_middle_next": "0x14789e77e",
+    "rsg_vehicle_support_origin_next": "0x14738089a",
+    "rsg_trailer_support_origin_next": "0x14789b2b4",
+    "rsg_tanker_support_length_next": "0x1478a16a6",
+    "rsg_vehicle_yaw_step_next": "0x1473802d7",
+    "rsg_trailer_yaw_step_next": "0x14789ad10",
+    "rsg_stock_fuel_config": "0x14b1f36ac",
+    "rsg_vehicle_yaw_step_skip": "0x147380348",
+    "rsg_trailer_yaw_step_skip": "0x14789ad80"
+  }
+}

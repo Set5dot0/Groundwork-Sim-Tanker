@@ -1,0 +1,30 @@
+{
+  "sources": ["dealer_row.c", "dealer_catalogue.S"],
+  "hooks": [
+    {
+      "rva": "0x4c16c54",
+      "before": "488d04f74889fb",
+      "symbol": "rsg_insert_tanker_catalogue",
+      "description": "Insert the separate tanker beside the native Fuel Trailer record"
+    },
+    {
+      "rva": "0x4c17003",
+      "before": "ba0c000000488d05bb6c4c05",
+      "symbol": "rsg_catalogue_search_title",
+      "description": "Display the new product's distinct Machine Dealer search label"
+    },
+    {
+      "rva": "0x4c17f53",
+      "before": "be0c000000488d3d6b5d4c05",
+      "symbol": "rsg_catalogue_card_title",
+      "description": "Display the new product's distinct main dealership title"
+    }
+  ],
+  "symbols": {
+    "rsg_stock_dealer_fuel_row": "0x14a0d4ed0",
+    "rsg_stock_catalogue_fuel_title": "0x14a0ddcca",
+    "rsg_catalogue_draw_continue": "0x144c16c5b",
+    "rsg_catalogue_search_continue": "0x144c1700f",
+    "rsg_catalogue_card_continue": "0x144c17f5f"
+  }
+}

@@ -1,20 +1,43 @@
-# Ready-Set-Gas semi tanker source
+# Ready-Set-Gas Semi
 
-The original Fuel Trailer receives a full-length mesh, six native wheel
-positions, a kingpin, and larger body collision shapes. The executable patch
-uses the tractor towing route for the fuel trailer. Fuel storage, the native
-refueling system, and the trailer's save record still use its original kind.
-The manifest defines reversible, byte-checked changes. The ZIP includes
-neither the base game executable nor the game's asset archive.
+Targets Groundwork Simulator 0.1.4.8 Windows x64. The dealer adds an
+18-character Ready-Set-Gas Semi title and product group 3, subtype 1 at a
+price of 35,000. Successful native purchases keep the trailer kind native
+and persist a unique `ready-set-gas-` trailer ID. The normal Fuel Trailer
+continues to use its original item, model, hitch and 4,000 L fuel limit.
+The dealer's pending delivery now uses the same tanker ID it will see
+in the world, allowing it to recognize when the tanker arrives.
+The save merge restores that ID and the fifth-wheel approach clears the
+front collision boxes while retaining the low rear frame.
 
-Rebuild the patch on x86-64 Linux with Python 3, GCC, and GNU binutils.
+The 13.70 m tanker uses its own model path, scale, collision, three-axle rig,
+fifth-wheel setup and 25,000 L capacity. Patch data is reversible and requires
+the exact known 0.1.4.8 baseline for each supported executable. The package
+contains no game executable.
+
+## Rebuild
+
+With Python 3, GCC and GNU binutils on x86-64 Linux, run this from Source.
 
 ```sh
-python3 build_patch.py --original /path/to/stock/game.exe \
-  --menu-selector /path/to/selector/game.exe \
-  --model ../Ready-Set-Gas_Semi.glb --work /path/to/build-output
+python3 build_tanker.py --stock /path/to/stock/game.exe \
+  --selector /path/to/menu-selector/game.exe --model ../Ready-Set-Gas_Semi.glb \
+  --work /path/to/output
 ```
 
-Stock-only builds can omit the Menu Map Selector argument. Use the generated
-manifest beside the GLB and the installation scripts. Keep working game
-executable copies private.
+Use `--prior-patch` with the previous standalone 0.1.4.8 manifest to support
+upgrading from it using its verified original backup. The output
+`Ready_Set_Gas_Patch.json` goes next to the GLB and installer.
+
+Tanker v0.3.4 ties the center rear marker housing to both frame uprights.
+The ladder uses bolted foot plates, fitted standoffs and a supported
+catwalk landing.
+
+The tanker's left and right axle contacts and both towing support paths
+use the same custom rig dimensions. Running and brake light rectangles
+follow the revised lamp faces. Rebuild the asset from the included Blender
+file with:
+
+```sh
+blender -b ../Ready-Set-Gas_Semi.blend --python Render/rebuild_model.py -- /path/to/output
+```
