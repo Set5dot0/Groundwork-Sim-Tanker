@@ -2,8 +2,8 @@
 
 A 13.7 m (45 ft) three-axle fuel tanker for Windows Groundwork Simulator. It holds **25,000 L** and uses the game's fifth-wheel coupling, yard pump, and equipment refueling.
 
-- **Groundwork 0.1.4.8** · [Ready-Set-Gas v0.3.5](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/tag/v0.3.5)
-- **Groundwork 0.1.4.7** · [Ready-Set-Gas v0.2.0](Downloads/Ready-Set-Gas_Semi_v0.2.0.zip)
+- **Groundwork 0.1.4.8** · [Ready-Set-Gas v0.3.5](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/tag/v0.3.5-r1)
+- **Groundwork 0.1.4.7** · [Ready-Set-Gas v0.2.0](https://github.com/Set5dot0/Groundwork-Sim-Tanker/releases/download/v0.3.5-r1/Ready-Set-Gas_Semi_v0.2.0_r1.zip)
 
 [Mod launcher](https://github.com/Set5dot0/groundwork-mod-loader)
 
@@ -21,6 +21,10 @@ Version 0.3.5 deploys the landing feet to wheel level when parked. The inner sha
 
 Trailers purchased with the earlier replacement version load as stock Fuel Trailers and may lose stored fuel above 4,000 L. Buy the new dealer item to get the longer tanker. Use the matching launcher release to play with multiple mods.
 
-The release ZIP includes the installer and removal scripts, editable Blender model, game GLB, size comparison, and patch source. Offline tests verified the separate dealer entries, purchase and delivery, saved identity, hitching, fuel, and lights. A full Steam playtest is pending.
+The release ZIP includes the installer and removal scripts, game-ready GLB, size comparison, and patch source. Offline tests verified the separate dealer entries, purchase and delivery, saved identity, hitching, fuel, and lights. A full Steam playtest is pending.
 
-v0.3.5 ZIP SHA-256 `c0f63f8cb44054e2fb4f1c68ecbbf8310ea43cfe1876faa6513ac1034a53a1e3`.
+v0.3.5 playable ZIP SHA-256 `d078073766b327e5aaa90528367f01a16d2c2644f8f766d58749c1b49c7a0f8a`.
+
+## Asset use
+
+You may install and play using SetAName’s original mod assets. Get written permission before reuploading or reusing them. Third-party material follows its existing licenses. [Asset license](ASSET_LICENSE.txt)

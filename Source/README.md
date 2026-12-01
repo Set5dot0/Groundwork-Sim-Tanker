@@ -35,11 +35,10 @@ catwalk landing.
 
 The tanker's left and right axle contacts and both towing support paths
 use the same custom rig dimensions. Running and brake light rectangles
-follow the revised lamp faces. Rebuild the asset from the included Blender
-file with:
+follow the revised lamp faces. Rebuild the asset with the original Blender source scene:
 
 ```sh
-blender -b ../Ready-Set-Gas_Semi.blend --python Render/rebuild_model.py -- /path/to/output
+blender -b /path/to/Ready-Set-Gas_Semi.blend --python Render/rebuild_model.py -- /path/to/output
 ```
 
 In v0.3.5, the inner rods and pads export as the native
