@@ -1,0 +1,20 @@
+{
+  "sources": ["rsg_fuel_mutation_proximity.S"],
+  "hooks": [
+    {
+      "address": 5491425221,
+      "original": "0fb69116060000",
+      "symbol": "rsg_guard_machine_transfer"
+    },
+    {
+      "address": 5491425406,
+      "original": "f30f10981c020000",
+      "symbol": "rsg_guard_trailer_transfer"
+    }
+  ],
+  "symbols": {
+    "rsg_machine_transfer_resume": 5491425228,
+    "rsg_trailer_transfer_resume": 5491425414,
+    "rsg_fuel_dispatch_skip": 5491430765
+  }
+}

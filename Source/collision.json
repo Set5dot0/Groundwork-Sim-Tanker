@@ -1,15 +1,33 @@
 {
-  "sources": ["tanker_collision.S", "tanker_boxes.c"],
+  "sources": [
+    "tanker_collision.S",
+    "tanker_boxes.c"
+  ],
   "hooks": [
     {
       "rva": "0x789e8a5",
       "before": "4155415456",
       "symbol": "rsg_fuel_collision",
-      "description": "Build 45-foot tanker collision boxes for marked variants only"
+      "description": "Build fitted 45-foot tanker collision boxes for marked variants only"
+    },
+    {
+      "rva": "0x73c05ab",
+      "before": "e850064e00",
+      "transfer": "call",
+      "symbol": "rsg_tanker_walk_surface",
+      "description": "Resolve the first walkable fitted tanker surface"
+    },
+    {
+      "rva": "0x73c0617",
+      "before": "e8e4054e00",
+      "transfer": "call",
+      "symbol": "rsg_tanker_walk_surface",
+      "description": "Resolve additional walkable fitted tanker surfaces"
     }
   ],
   "symbols": {
     "rsg_fuel_collision_resume": "0x14789e8aa",
+    "rsg_native_trailer_surface": "0x1478a0c00",
     "rsg_native_alloc": "0x148ede6b0",
     "rsg_native_oom": "0x1493fbf95"
   }

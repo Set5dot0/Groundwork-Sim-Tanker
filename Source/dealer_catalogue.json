@@ -18,6 +18,18 @@
       "before": "be0c000000488d3d6b5d4c05",
       "symbol": "rsg_catalogue_card_title",
       "description": "Display the new product's distinct main dealership title"
+    },
+    {
+      "rva": "0x4c4dfc2",
+      "before": "41b90c0000004c8d05fbfc4805",
+      "symbol": "rsg_catalogue_detail_header",
+      "description": "Display the selected tanker name in the Machine Dealer details"
+    },
+    {
+      "rva": "0x4c4ee58",
+      "before": "41b90c0000004c8d0565ee4805",
+      "symbol": "rsg_catalogue_detail_label",
+      "description": "Display the selected tanker name in the second Machine Dealer detail layout"
     }
   ],
   "symbols": {
@@ -25,6 +37,8 @@
     "rsg_stock_catalogue_fuel_title": "0x14a0ddcca",
     "rsg_catalogue_draw_continue": "0x144c16c5b",
     "rsg_catalogue_search_continue": "0x144c1700f",
-    "rsg_catalogue_card_continue": "0x144c17f5f"
+    "rsg_catalogue_card_continue": "0x144c17f5f",
+    "rsg_catalogue_detail_header_continue": "0x144c4dfcf",
+    "rsg_catalogue_detail_label_continue": "0x144c4ee65"
   }
 }

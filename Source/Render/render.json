@@ -86,6 +86,12 @@
       "before": "f30f100c81",
       "symbol": "rsg_render_light_scale",
       "description": "Scale custom lamp positions to the actual model"
+    },
+    {
+      "address": "0x143bfc882",
+      "before": "40fece0f28c6",
+      "symbol": "rsg_render_center_marker_intensity",
+      "description": "Run red center markers from the running-light switch"
     }
   ],
   "symbols": {
@@ -113,6 +119,7 @@
     "rsg_render_light_name_key_continue": "0x143e48ebc",
     "rsg_render_stock_light_name_key_continue": "0x143e48e7c",
     "rsg_render_light_scale_continue": "0x143bfc8e5",
+    "rsg_render_center_marker_intensity_continue": "0x143bfc888",
     "rsg_stock_trailer_lamp_key_table": "0x14a1b1338",
     "rsg_stock_trailer_lamp_key_lengths": "0x14a1b1358"
   }

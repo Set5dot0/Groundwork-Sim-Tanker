@@ -17,17 +17,20 @@ contains no game executable.
 
 ## Rebuild
 
-With Python 3, GCC and GNU binutils on x86-64 Linux, run this from Source.
+Use the composition source from Groundwork Mod Launcher v0.2.47 with
+Python 3, GCC and GNU binutils on x86-64 Linux or WSL. Provide the original
+0.1.4.8 Windows executable and the matching Menu Map Selector executable.
 
 ```sh
-python3 build_tanker.py --stock /path/to/stock/game.exe \
-  --selector /path/to/menu-selector/game.exe --model ../Ready-Set-Gas_Semi.glb \
-  --work /path/to/output
+python3 -B /path/to/launcher/Composition/build_profile_deltas.py \
+  --stock-exe /path/to/stock/game.exe \
+  --selector-exe /path/to/menu-selector/game.exe \
+  --tanker-zip /path/to/Ready-Set-Gas_Semi_v0.3.18.zip \
+  --profile tanker --output ./profiles
 ```
 
-Use `--prior-patch` with the previous standalone 0.1.4.8 manifest to support
-upgrading from it using its verified original backup. The output
-`Ready_Set_Gas_Patch.json` goes next to the GLB and installer.
+The generated `profiles/tanker.json` contains the shipped runtime variants with the dedicated dealer thumbnail.
+The installation manifest also records supported older hashes for upgrades.
 
 Tanker v0.3.4 ties the center rear marker housing to both frame uprights.
 The ladder uses bolted foot plates, fitted standoffs and a supported
@@ -35,7 +38,17 @@ catwalk landing.
 
 The tanker's left and right axle contacts and both towing support paths
 use the same custom rig dimensions. Running and brake light rectangles
-follow the revised lamp faces. Rebuild the asset with the original Blender source scene:
+follow the revised lamp faces. In v0.3.6 the red center rear markers follow
+the running lights at their regular running brightness.
+
+The lens material change can be reproduced from the v0.3.5 GLB with Python 3.
+
+```sh
+python3 Render/split_center_markers.py /path/to/v0.3.5/Ready-Set-Gas_Semi.glb /path/to/output/Ready-Set-Gas_Semi.glb
+```
+
+With the original Blender source scene, export a v0.3.5-style GLB first.
+Then run the material step on the exported GLB.
 
 ```sh
 blender -b /path/to/Ready-Set-Gas_Semi.blend --python Render/rebuild_model.py -- /path/to/output
@@ -45,3 +58,18 @@ In v0.3.5, the inner rods and pads export as the native
 `Platform_Trailer_Landing_Leg` node. The pads sit at the tyre contact
 plane when deployed and rise 0.42 m when hitched. The outer sleeves and
 braces are part of the chassis.
+
+Tanker v0.3.8 limits the abrupt change in trailer angle to 0.75° per
+1/120-second towing step. Both native towing update paths apply the same
+limit. The hitch retains its normal kingpin pivot.
+
+Tanker v0.3.11 relocates the complete landing gear assembly 0.80 m rearward. `Render/move_landing_gear.py` reproduces the model change from the v0.3.10 GLB.
+
+Tanker v0.3.12 fits collision to the shell, frame and service hardware.
+The fuel modules use the labeled valve positions for interaction and transfer,
+including when the trailer rotates or tilts. Rebuild the bolted front socket
+mount and plumbed side valves from the matching v0.3.11 GLB with Python 3 and NumPy.
+
+```sh
+python3 Render/fit_service_hardware.py /path/to/v0.3.11/Ready-Set-Gas_Semi.glb /path/to/output/Ready-Set-Gas_Semi.glb
+```

@@ -73,4 +73,26 @@ rsg_catalogue_card_title:
     popfq
     jmp rsg_catalogue_card_continue
 
+# Both native dealer detail branches have already selected the fuel-trailer
+# group.  Its subtype is still in AL when the renderer prepares the title.
+.macro RSG_DETAIL_TITLE entry, continuation
+.global \entry
+\entry:
+    pushfq
+    cmp al, 1
+    jne .Ldetail_stock_\@
+    mov r9d, 18
+    lea r8, [rip + rsg_dealer_title]
+    jmp .Ldetail_done_\@
+.Ldetail_stock_\@:
+    mov r9d, 12
+    lea r8, [rip + rsg_stock_catalogue_fuel_title]
+.Ldetail_done_\@:
+    popfq
+    jmp \continuation
+.endm
+
+RSG_DETAIL_TITLE rsg_catalogue_detail_header, rsg_catalogue_detail_header_continue
+RSG_DETAIL_TITLE rsg_catalogue_detail_label, rsg_catalogue_detail_label_continue
+
 .section .note.GNU-stack,"",@progbits

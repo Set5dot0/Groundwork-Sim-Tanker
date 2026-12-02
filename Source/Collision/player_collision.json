@@ -1,0 +1,14 @@
+{
+  "sources": ["player_collision.S", "player_collision.c"],
+  "hooks": [
+    {
+      "address": 5490080055,
+      "original": "e884cf3d00",
+      "transfer": "call",
+      "symbol": "trailer_player_collision_entry"
+    }
+  ],
+  "symbols": {
+    "trailer_native_player_contact": 5494130880
+  }
+}

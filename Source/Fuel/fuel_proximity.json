@@ -1,0 +1,47 @@
+{
+  "sources": [
+    "rsg_fuel_proximity.c",
+    "rsg_fuel_proximity.S"
+  ],
+  "hooks": [
+    {
+      "rva": "0x4d45c79",
+      "before": "f30f10340bf3440f10440b08",
+      "symbol": "rsg_depot_capture_coordinate"
+    },
+    {
+      "rva": "0x4d45d31",
+      "before": "e8421c6b04",
+      "symbol": "rsg_depot_first_candidate",
+      "transfer": "call"
+    },
+    {
+      "rva": "0x4d45e00",
+      "before": "e8731b6b04",
+      "symbol": "rsg_depot_next_candidate",
+      "transfer": "call"
+    },
+    {
+      "rva": "0x4d46120",
+      "before": "415741564155",
+      "symbol": "rsg_machine_selector"
+    },
+    {
+      "rva": "0x4d466a9",
+      "before": "e8ca126b04",
+      "symbol": "rsg_generator_operator_distance",
+      "transfer": "call"
+    },
+    {
+      "rva": "0x4d46763",
+      "before": "e810126b04",
+      "symbol": "rsg_generator_hose_distance",
+      "transfer": "call"
+    }
+  ],
+  "symbols": {
+    "rsg_depot_capture_continue": "0x144d45c85",
+    "rsg_machine_selector_continue": "0x144d46126",
+    "rsg_native_hypot": "0x1493f7978"
+  }
+}

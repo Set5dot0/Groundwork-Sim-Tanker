@@ -312,6 +312,18 @@
       "rva": "0x789ad07",
       "before": "80be30020000017770",
       "symbol": "rsg_trailer_yaw_step"
+    },
+    {
+      "rva": "0x7380abd",
+      "before": "e8bc6e0702",
+      "symbol": "rsg_turn_vehicle",
+      "description": "Smooth fifth-wheel heading corrections in the vehicle towing pass"
+    },
+    {
+      "rva": "0x789b4a8",
+      "before": "e8d1c4b501",
+      "symbol": "rsg_turn_trailer",
+      "description": "Smooth fifth-wheel heading corrections in the trailer towing pass"
     }
   ],
   "edits": [
@@ -397,6 +409,9 @@
     "rsg_trailer_yaw_step_next": "0x14789ad10",
     "rsg_stock_fuel_config": "0x14b1f36ac",
     "rsg_vehicle_yaw_step_skip": "0x147380348",
-    "rsg_trailer_yaw_step_skip": "0x14789ad80"
+    "rsg_trailer_yaw_step_skip": "0x14789ad80",
+    "rsg_turn_native_atan2": "0x1493f797e",
+    "rsg_turn_vehicle_next": "0x147380ac2",
+    "rsg_turn_trailer_next": "0x14789b4ad"
   }
 }

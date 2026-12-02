@@ -354,6 +354,23 @@ rsg_app_wheel_config:
     mov rax, [r10+rax*8]
     jmp rsg_app_wheel_config_next
 
+
+#include "trailer_turn.inc"
+
+# Normalize the target using the displaced native call. The following
+# instruction publishes the heading to both rendering and the kingpin solve.
+.macro tanker_turn name, next
+    .global \name
+\name:
+    call rsg_turn_native_atan2
+    tagged rsi, .Ltanker_turn_return\@
+    limit_towed_heading rsi
+.Ltanker_turn_return\@:
+    jmp \next
+.endm
+tanker_turn rsg_turn_vehicle, rsg_turn_vehicle_next
+tanker_turn rsg_turn_trailer, rsg_turn_trailer_next
+
 .section .rodata
 .p2align 4
 .global rsg_tanker_config

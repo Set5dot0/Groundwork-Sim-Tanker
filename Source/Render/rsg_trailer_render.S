@@ -182,6 +182,26 @@ rsg_render_light_scale:
     popfq
     jmp rsg_render_light_scale_continue
 
+# The game uses TailBrake for its red rear lamps. On the tanker center
+# markers, discard the brake contribution before the stock running-light
+# switch applies the rear running intensity.
+.global rsg_render_center_marker_intensity
+rsg_render_center_marker_intensity:
+    dec sil
+    movaps xmm0, xmm6
+    cmp DWORD PTR [r12 + 0x10], 0x3f851eb8 # 1.04 m above the wheel plane
+    jne .Lcenter_marker_done
+    cmp DWORD PTR [r12 + 0x14], 0xc107c6a8 # -8.486 m at the rear lens face
+    jne .Lcenter_marker_done
+    push r11
+    mov r11, QWORD PTR [rbp + 0x2c8]
+    check_light_presentation r11, .Lcenter_marker_restore
+    xorps xmm1, xmm1
+.Lcenter_marker_restore:
+    pop r11
+.Lcenter_marker_done:
+    jmp rsg_render_center_marker_intensity_continue
+
 # Build an expanded copy of the game's lamp map once. The original contents
 # and all seven existing keys are retained, with this trailer as an eighth key.
 .global rsg_render_lamp_map
@@ -246,7 +266,10 @@ rsg_render_lamp_map:
     .ascii "    {\"kind\":\"SideMarker\",\"position\":[1.262,1.57,-4.6099],\"yaw_degrees\":90,\"mount\":\"Body\",\"size\":[0.107,0.06],\"surface\":\"Fuel_Trailer_Body_lambert2\"},\n"
     .ascii "    {\"kind\":\"SideMarker\",\"position\":[1.262,1.57,0.5665],\"yaw_degrees\":90,\"mount\":\"Body\",\"size\":[0.107,0.06],\"surface\":\"Fuel_Trailer_Body_lambert2\"},\n"
     .ascii "    {\"kind\":\"SideMarker\",\"position\":[1.262,1.57,3.89],\"yaw_degrees\":90,\"mount\":\"Body\",\"size\":[0.107,0.06],\"surface\":\"Fuel_Trailer_Body_lambert2\"},\n"
-    .ascii "    {\"kind\":\"SideMarker\",\"position\":[1.262,1.57,4.64],\"yaw_degrees\":90,\"mount\":\"Body\",\"size\":[0.107,0.06],\"surface\":\"Fuel_Trailer_Body_lambert2\"}\n"
+    .ascii "    {\"kind\":\"SideMarker\",\"position\":[1.262,1.57,4.64],\"yaw_degrees\":90,\"mount\":\"Body\",\"size\":[0.107,0.06],\"surface\":\"Fuel_Trailer_Body_lambert2\"},\n"
+    .ascii "    {\"kind\":\"TailBrake\",\"position\":[-0.14,1.04,-8.486],\"yaw_degrees\":180,\"mount\":\"Body\",\"size\":[0.071,0.039]},\n"
+    .ascii "    {\"kind\":\"TailBrake\",\"position\":[0.0,1.04,-8.486],\"yaw_degrees\":180,\"mount\":\"Body\",\"size\":[0.071,0.039]},\n"
+    .ascii "    {\"kind\":\"TailBrake\",\"position\":[0.14,1.04,-8.486],\"yaw_degrees\":180,\"mount\":\"Body\",\"size\":[0.071,0.039]}\n"
     .ascii "  ]\n"
     .ascii "}\n"
 .Lcustom_lamps_end:

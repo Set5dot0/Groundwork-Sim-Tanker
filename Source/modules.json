@@ -1,10 +1,13 @@
 [
   "identity.json",
   "collision.json",
+  "Collision/player_collision.json",
   "dealer_catalogue.json",
   "Fuel/fuel_capacity.json",
   "Hitch/hitch.json",
   "Render/render.json",
   "Dealer/dealer_purchase.json",
-  "rsg_trailer_persistence.json"
+  "rsg_trailer_persistence.json",
+  "Fuel/fuel_proximity.json",
+  "Fuel/fuel_mutation_proximity.json"
 ]
