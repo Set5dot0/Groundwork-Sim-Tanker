@@ -41,6 +41,7 @@
   ],
   "symbols": {
     "rsg_depot_capture_continue": "0x144d45c85",
+    "rsg_native_machine_selector": "0x144d46120",
     "rsg_machine_selector_continue": "0x144d46126",
     "rsg_native_hypot": "0x1493f7978"
   }

@@ -50,6 +50,9 @@ depot_distance rsg_depot_next_candidate, "rbx - 0x230"
 
 .global rsg_machine_selector
 rsg_machine_selector:
+    # From the cab, use the stock selector for both fuel trailers.
+    cmp byte ptr [rdx + 0x100c], 1
+    jne .Lnative_machine_selector
     sub rsp, 72
     mov [rsp + 0x20], rcx
     mov [rsp + 0x28], rdx
@@ -64,6 +67,7 @@ rsg_machine_selector:
     add rsp, 72
     test eax, eax
     jnz rsg_select_machine_from_tanker
+.Lnative_machine_selector:
     push r15
     push r14
     push r13

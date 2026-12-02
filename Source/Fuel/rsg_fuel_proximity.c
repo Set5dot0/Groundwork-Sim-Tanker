@@ -25,6 +25,10 @@ typedef struct {
     float distance;
 } MachineFuelChoice;
 
+RSG_WIN RSG_PRIVATE void rsg_native_machine_selector(MachineFuelChoice *result,
+                                                    const void *world, size_t tanker_index,
+                                                    const void *tanker);
+
 static const float operator_reach = 1.55f;
 static const float hose_reach = 5.0f;
 
@@ -147,10 +151,20 @@ static Point trailer_endpoint(const unsigned char *trailer)
 }
 
 RSG_WIN RSG_PRIVATE int rsg_machine_fuel_allowed(const void *source, const void *machine,
-                                                const void *world)
+                                                const unsigned char *world)
 {
     if (!rsg_is_custom_tanker(source))
         return 1;
+    if (world[PLAYER_ON_FOOT] != 1) {
+        MachineFuelChoice choice;
+        /* The cab path only echoes the trailer index. Check its chosen vehicle. */
+        rsg_native_machine_selector(&choice, world, 0, source);
+        if (!choice.present)
+            return 0;
+        const unsigned char *machines;
+        __builtin_memcpy(&machines, world + MACHINES_POINTER, sizeof machines);
+        return machine == machines + choice.machine_index*MACHINE_SIZE;
+    }
     ServicePanel panel;
     return __builtin_isfinite(operator_panel(&panel, service_centers(source), world, 0)) &&
            __builtin_isfinite(hose_distance(panel.dispense, machine_endpoint(machine), panel.outward));

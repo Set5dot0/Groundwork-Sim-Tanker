@@ -11,13 +11,14 @@ The save merge restores that ID and the fifth-wheel approach clears the
 front collision boxes while retaining the low rear frame.
 
 The 13.70 m tanker uses its own model path, scale, collision, three-axle rig,
-fifth-wheel setup and 25,000 L capacity. Patch data is reversible and requires
+fifth-wheel setup and 25,000 L capacity. Version 0.3.19 uses the game's stock
+in-cab refuel action to fill the occupied vehicle from the tanker. Patch data is reversible and requires
 the exact known 0.1.4.8 baseline for each supported executable. The package
 contains no game executable.
 
 ## Rebuild
 
-Use the composition source from Groundwork Mod Launcher v0.2.47 with
+Use the composition source from the matching Groundwork Mod Launcher with
 Python 3, GCC and GNU binutils on x86-64 Linux or WSL. Provide the original
 0.1.4.8 Windows executable and the matching Menu Map Selector executable.
 
@@ -25,7 +26,7 @@ Python 3, GCC and GNU binutils on x86-64 Linux or WSL. Provide the original
 python3 -B /path/to/launcher/Composition/build_profile_deltas.py \
   --stock-exe /path/to/stock/game.exe \
   --selector-exe /path/to/menu-selector/game.exe \
-  --tanker-zip /path/to/Ready-Set-Gas_Semi_v0.3.18.zip \
+  --tanker-zip /path/to/Ready-Set-Gas_Semi_v0.3.19.zip \
   --profile tanker --output ./profiles
 ```
 
